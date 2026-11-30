@@ -622,7 +622,7 @@
         scoreDisplayStr = `Uploaded Transcript displays an overall CGPA of ${cgpa} out of ${totalCgpa}`;
       } else {
         // Marks Case
-        const pct = Math.round((numScore / numTotal) * 100).toFixed(2);
+        const pct = ((numScore / numTotal) * 100).toFixed(2);
         if (status === "Complete") {
           scoreDisplayStr = `Uploaded Transcript displays an overall score of ${cgpa} out of ${totalCgpa} (Avg - ${pct}% - Manual calculation)`;
         } else {
