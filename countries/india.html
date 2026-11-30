@@ -167,12 +167,12 @@
 <div class="wrap">
   <header>
     <div class="nav-row">
-      <a href="../" class="back-btn">&larr; Back to Homepage</a>
+      <a href="../" class="back-btn">← Back to Homepage</a>
     </div>
     <div class="brand-row">
       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Queen%E2%80%99s_Red_Log.svg" alt="Queen's University Belfast">
       <div class="divider"></div>
-      <span class="kicker">Admissions &middot; India Qualifier</span>
+      <span class="kicker">Admissions · India Qualifier</span>
     </div>
     <h1>India Assessment <em>Note Generator</em></h1>
     <p class="subtitle">Dynamic credential evaluation form for applicant qualifications from India, computed live based on Queen's University Belfast entry standard formulas.</p>
@@ -247,7 +247,7 @@
           </div>
           <div class="form-group">
             <label for="totalCgpa">Scale / Total Mark</label>
-            <input type="number" step="0.1" id="totalCgpa" value="100" placeholder="100 or 10">
+            <input type="number" step="any" id="totalCgpa" value="100" placeholder="100 or 10">
           </div>
         </div>
 
@@ -280,6 +280,63 @@
             <option value="Aadhaar Provided">Provided - Aadhaar</option>
             <option value="Not Provided">Not Provided</option>
           </select>
+        </div>
+
+        <!-- Dynamic Business Analytics Quantitative Modules Field -->
+        <div class="form-group" id="quantModulesGroup" style="display: none;">
+          <label for="quantModulesStatus">Quantitative Modules</label>
+          <select id="quantModulesStatus" onchange="toggleQuantCustomInput(); generateNotes();">
+            <option value="">-- Select Status --</option>
+            <option value="Completed">Completed</option>
+            <option value="Not Completed">Not Completed</option>
+            <option value="Custom">Custom (Short Answer)</option>
+          </select>
+          <input
+            type="text"
+            id="quantModulesCustom"
+            value=""
+            placeholder="Enter custom quantitative module note..."
+            style="display: none; margin-top: 8px;"
+          >
+        </div>
+
+        <!-- Dynamic MBA Requirements Fields -->
+        <div id="mbaFieldsGroup" style="display: none; flex-direction: column; gap: 12px;">
+          <div class="row-2">
+            <div class="form-group">
+              <label for="mbaCv">CV</label>
+              <select id="mbaCv">
+                <option value="">-- Select --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mbaPs">Personal Statement (PS)</label>
+              <select id="mbaPs">
+                <option value="">-- Select --</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mbaWorkExp">3 Years Work Experience</label>
+            <select id="mbaWorkExp" onchange="toggleMbaWorkExpCustomInput(); generateNotes();">
+              <option value="">-- Select Status --</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Custom">Custom (Short Answer)</option>
+            </select>
+            <input
+              type="text"
+              id="mbaWorkExpCustom"
+              value=""
+              placeholder="Enter custom work experience details..."
+              style="display: none; margin-top: 8px;"
+            >
+          </div>
         </div>
 
         <div class="row-2">
@@ -382,7 +439,7 @@
   </div>
 
   <footer>
-    <span class="footer-sub">QUB Assessment Notes Generator &middot; India Module</span>
+    <span class="footer-sub">QUB Assessment Notes Generator · India Module</span>
     <h2 class="footer-credit">Made by Satish</h2>
   </footer>
 </div>
@@ -489,9 +546,33 @@
     return COURSES.find(c => c.name === courseName) || COURSES[0];
   }
 
+  function isBusinessAnalyticsCourse(courseObj) {
+    return Boolean(courseObj && courseObj.name && courseObj.name.includes("Business Analytics"));
+  }
+
+  function isMbaCourse(courseObj) {
+    return Boolean(courseObj && courseObj.name && (courseObj.name.includes("MBA") || courseObj.name.includes("Master of Business Administration")));
+  }
+
+  function toggleQuantCustomInput() {
+    const statusEl = document.getElementById("quantModulesStatus");
+    const customEl = document.getElementById("quantModulesCustom");
+    if (!statusEl || !customEl) return;
+    customEl.style.display = statusEl.value === "Custom" ? "block" : "none";
+  }
+
+  function toggleMbaWorkExpCustomInput() {
+    const statusEl = document.getElementById("mbaWorkExp");
+    const customEl = document.getElementById("mbaWorkExpCustom");
+    if (!statusEl || !customEl) return;
+    customEl.style.display = statusEl.value === "Custom" ? "block" : "none";
+  }
+
   function updateCourseDefaults() {
     const courseObj = getSelectedCourse();
     const citizenshipGroup = document.getElementById("citizenshipGroup");
+    const quantGroup = document.getElementById("quantModulesGroup");
+    const mbaGroup = document.getElementById("mbaFieldsGroup");
     
     // Toggle Citizenship UI based on GIFT course status
     if (courseObj.track === "gift") {
@@ -499,6 +580,18 @@
     } else {
       citizenshipGroup.style.display = "none";
     }
+
+    // Toggle Quantitative Modules UI for Business Analytics courses
+    if (quantGroup) {
+      quantGroup.style.display = isBusinessAnalyticsCourse(courseObj) ? "flex" : "none";
+    }
+    toggleQuantCustomInput();
+
+    // Toggle MBA UI for MBA courses
+    if (mbaGroup) {
+      mbaGroup.style.display = isMbaCourse(courseObj) ? "flex" : "none";
+    }
+    toggleMbaWorkExpCustomInput();
     
     generateNotes();
   }
@@ -530,6 +623,12 @@
     const transcripts = document.getElementById("transcripts").value;
     const degreeCert = document.getElementById("degreeCert").value;
     const citizenshipVal = document.getElementById("citizenship").value;
+    const quantStatus = document.getElementById("quantModulesStatus")?.value || "";
+    const quantCustom = document.getElementById("quantModulesCustom")?.value.trim() || "";
+    const mbaCv = document.getElementById("mbaCv")?.value || "";
+    const mbaPs = document.getElementById("mbaPs")?.value || "";
+    const mbaWorkExp = document.getElementById("mbaWorkExp")?.value || "";
+    const mbaWorkExpCustom = document.getElementById("mbaWorkExpCustom")?.value.trim() || "";
     
     let depositMode = document.getElementById("deposit").value;
     let isDepositRequired = depositMode === "Auto" ? courseObj.deposit === "Yes" : depositMode === "Yes";
@@ -667,6 +766,40 @@
 
     noteParts.push(acadStr);
 
+    // Course-specific note: Business Analytics Quantitative Modules
+    if (isBusinessAnalyticsCourse(courseObj)) {
+      let quantDetail = "";
+      if (quantStatus === "Custom") {
+        quantDetail = quantCustom || "[Custom Quantitative Modules Details]";
+      } else if (quantStatus) {
+        quantDetail = quantStatus;
+      }
+
+      if (quantDetail) {
+        noteParts.push(`Quantitative Modules - ${quantDetail}.`);
+      }
+    }
+
+    // Course-specific note: MBA Requirements
+    if (isMbaCourse(courseObj)) {
+      let mbaLines = [];
+      if (mbaCv) {
+        mbaLines.push(`CV - ${mbaCv}`);
+      }
+      if (mbaPs) {
+        mbaLines.push(`PS - ${mbaPs}`);
+      }
+      if (mbaWorkExp) {
+        const workExpDetail = mbaWorkExp === "Custom"
+          ? (mbaWorkExpCustom || "[Custom Work Experience Details]")
+          : mbaWorkExp;
+        mbaLines.push(`3 years Work experience - ${workExpDetail}`);
+      }
+      if (mbaLines.length > 0) {
+        noteParts.push(mbaLines.join("\n"));
+      }
+    }
+
     // 3. Institution Equivalency
     let scaleStr = `For this institution: \n`;
     if (tierCategory === "1") {
@@ -734,6 +867,8 @@
       localStorage.removeItem(STORAGE_KEY);
       document.getElementById("recommendationOutput").value = "";
       document.getElementById("noteOutput").value = "";
+      toggleQuantCustomInput();
+      toggleMbaWorkExpCustomInput();
       updateCourseDefaults();
     }
   }
