@@ -831,7 +831,8 @@
 
     noteParts.push(acadStr);
 
-    // Course-specific note: Business Analytics Quantitative Modules
+    // Prepare course-specific notes to appear after the UK standard line
+    let quantNoteStr = "";
     if (isBusinessAnalyticsCourse(courseObj)) {
       let quantDetail = "";
       if (quantStatus === "Custom") {
@@ -841,11 +842,11 @@
       }
 
       if (quantDetail) {
-        noteParts.push(`Quantitative Modules - ${quantDetail}.`);
+        quantNoteStr = `Quantitative Modules - ${quantDetail}.`;
       }
     }
 
-    // Course-specific note: MBA Requirements
+    let mbaNoteStr = "";
     if (isMbaCourse(courseObj)) {
       let mbaLines = [];
       if (mbaCv) {
@@ -861,7 +862,7 @@
         mbaLines.push(`3 years Work experience - ${workExpDetail}`);
       }
       if (mbaLines.length > 0) {
-        noteParts.push(mbaLines.join("\n"));
+        mbaNoteStr = mbaLines.join("\n");
       }
     }
 
@@ -873,10 +874,17 @@
       "6.0/10.0 or 60% to a UK 2.2 standard";
     noteParts.push(scaleStr);
 
-    // 4. Comparable Standard & Final Recommendation
-    let finalClassStr = isPursuing
-      ? (recommendationText ? recommendationText : "")
-      : `This Bachelor can be considered comparable to a UK ${ukClass} standard.${recommendationText ? `\n\n${recommendationText}` : ""}`;
+    // 4. Comparable Standard, Course-Specific Notes, & Final Recommendation
+    let finalClassStr = isPursuing ? "" : `This Bachelor can be considered comparable to a UK ${ukClass} standard.`;
+    if (quantNoteStr) {
+      finalClassStr = finalClassStr ? `${finalClassStr}\n\n${quantNoteStr}` : quantNoteStr;
+    }
+    if (mbaNoteStr) {
+      finalClassStr = finalClassStr ? `${finalClassStr}\n\n${mbaNoteStr}` : mbaNoteStr;
+    }
+    if (recommendationText) {
+      finalClassStr = finalClassStr ? `${finalClassStr}\n\n${recommendationText}` : recommendationText;
+    }
     if (finalClassStr) {
       noteParts.push(finalClassStr);
     }
