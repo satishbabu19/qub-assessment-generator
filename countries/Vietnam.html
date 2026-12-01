@@ -495,6 +495,7 @@
 
 <script>
   const STORAGE_KEY = "qub_vietnam_form_data";
+  const DEPOSIT_DEADLINE_YES = "31st January 2027";
 
   // Course database derived from AO sheet
   const COURSES = [
@@ -737,8 +738,8 @@
       extraOfferConditions.push(bespokeDegreeCondition);
     } else if (transcripts === "Not Provided" || degreeCert === "Not Provided") {
       const missingDocs = (transcripts === "Not Provided" && degreeCert === "Not Provided")
-        ? "Transcripts and Degree Award Cert"
-        : (transcripts === "Not Provided" ? "Transcripts" : "Degree Award Cert");
+        ? "Transcript and final degree award certificates"
+        : (transcripts === "Not Provided" ? "Transcript" : "Final degree award certificate");
       extraOfferConditions.push(`Final documents (${missingDocs})`);
     }
     if (englishStatus === "Not Met") {
@@ -748,7 +749,10 @@
       extraOfferConditions.push(giftCondition);
     }
     if (isDepositRequired) {
-      extraOfferConditions.push(`Deposit (£1000 by ${courseObj.deadline || "deadline"})`);
+      const depositDeadline = courseObj.deposit === "Yes" && courseObj.deadline
+        ? courseObj.deadline
+        : DEPOSIT_DEADLINE_YES;
+      extraOfferConditions.push(`Deposit (£1000 by ${depositDeadline})`);
     }
 
     let recommendationText = "";
@@ -813,11 +817,19 @@
       acadStr += `Awarded (${awardCertText}) a degree of Bachelor in ${degreeSubject} (${yearCompleted}). Uploaded transcript displays a CGPA of ${cgpaDisplay}.`;
     }
 
+    // Document status wording
     if (transcripts || degreeCert) {
-      const docNotes = [];
-      if (transcripts) docNotes.push(`Transcripts: ${transcripts}`);
-      if (degreeCert) docNotes.push(`Degree Cert: ${degreeCert}`);
-      acadStr += `\nDocuments check — ${docNotes.join(" | ")}.`;
+      let docSentence = "";
+      if (transcripts === "Provided" && degreeCert === "Provided") {
+        docSentence = "Transcript and final degree award certificates are provided.";
+      } else if (transcripts === "Provided") {
+        docSentence = "Transcript provided. Final degree award certificate is missing.";
+      } else if (degreeCert === "Provided") {
+        docSentence = "Final degree award certificate provided. Transcript is missing.";
+      } else {
+        docSentence = "Transcript and final degree award certificates are not provided.";
+      }
+      acadStr += `\n${docSentence}`;
     }
 
     noteParts.push(acadStr);
@@ -949,4 +961,3 @@
 
 </body>
 </html>
-```[cite: 1, 2]
