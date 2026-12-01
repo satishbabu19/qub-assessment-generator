@@ -734,9 +734,9 @@
       extraOfferConditions.push(bespokeDegreeCondition);
     } else if (transcripts === "Not Provided" || degreeCert === "Not Provided") {
       const missingDocs = (transcripts === "Not Provided" && degreeCert === "Not Provided")
-        ? "Transcript and final degree award certificates"
-        : (transcripts === "Not Provided" ? "Transcript" : "Final degree award certificate");
-      extraOfferConditions.push(`Final documents (${missingDocs})`);
+        ? "Transcript and Degree award cert"
+        : (transcripts === "Not Provided" ? "Transcript" : "Degree award cert");
+      extraOfferConditions.push(`OS Verify Quals (${missingDocs})`);
     }
     if (englishStatus === "Not Met") {
       extraOfferConditions.push(`IELTS ${courseObj.ielts}`);
@@ -757,10 +757,10 @@
     } else if (isPursuing) {
       const suffix = extraOfferConditions.slice(1).join(" + ");
       recommendationText = suffix
-        ? `Recommend: Conditional Offer based on ${bespokeDegreeCondition}, plus ${suffix} – (SB-UQ)`
-        : `Recommend: Conditional Offer based on ${bespokeDegreeCondition} – (SB-UQ)`;
+        ? `Recommend: conditional offer based on ${bespokeDegreeCondition}, plus ${suffix} – (SB-UQ)`
+        : `Recommend: conditional offer based on ${bespokeDegreeCondition} – (SB-UQ)`;
     } else {
-      recommendationText = `Recommend: Conditional Offer based on ${extraOfferConditions.join(" + ")} – (SB-UQ)`;
+      recommendationText = `Recommend: conditional offer based on ${extraOfferConditions.join(" + ")} – (SB-UQ)`;
     }
 
     // Build Assessment Note Text
@@ -804,13 +804,13 @@
     if (isPursuing) {
       const dateToOngoing = endDate ? formatMonthYearLabel(endDate, "MM/2027") : "MM/2027";
       const yearOngoing = extractYear(endDate, "2027");
-      acadStr += `Attending ${university}, Vietnam (${dateFromStr} to ${dateToOngoing}) which is a recognised ${universityType} (ENIC). A Bachelor degree (Bang tot nghiep dai hoc / Bằng Cử Nhân) is considered comparable to a UK Bachelor degree.\n\n`;
+      acadStr += `Attending ${university}, Vietnam (${dateFromStr} to ${dateToOngoing}) which is a recognised ${universityType} HEI (ENIC). A Bachelor degree (Bang tot nghiep dai hoc / Bằng Cử Nhân) is considered comparable to a UK Bachelor degree.\n\n`;
       acadStr += `Due to complete a degree of Bachelor in ${degreeSubject} (${yearOngoing}). Uploaded transcript displays a CGPA of ${cgpaDisplay} to date.`;
     } else {
       const dateToCompleted = endDate ? formatMonthYearLabel(endDate, "MM/YYYY") : "MM/YYYY";
       const yearCompleted = extractYear(endDate, "YEAR");
       const completedVerb = degreeCert === "Not Provided" ? "Completed" : "Awarded";
-      acadStr += `Attended ${university}, Vietnam (${dateFromStr} to ${dateToCompleted}) which is a recognised ${universityType} (ENIC). A Bachelor degree (Bang tot nghiep dai hoc / Bằng Cử Nhân) is considered comparable to a UK Bachelor degree.\n\n`;
+      acadStr += `Attended ${university}, Vietnam (${dateFromStr} to ${dateToCompleted}) which is a recognised ${universityType} HEI (ENIC). A Bachelor degree (Bang tot nghiep dai hoc / Bằng Cử Nhân) is considered comparable to a UK Bachelor degree.\n\n`;
       acadStr += `${completedVerb} (${awardCertText}) a degree of Bachelor in ${degreeSubject} (${yearCompleted}). Uploaded transcript displays a CGPA of ${cgpaDisplay}.`;
     }
 
