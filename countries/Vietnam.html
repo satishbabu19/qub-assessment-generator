@@ -761,8 +761,8 @@
     } else if (isPursuing) {
       const suffix = extraOfferConditions.slice(1).join(" + ");
       recommendationText = suffix
-        ? `Recommend: conditional offer based on ${bespokeDegreeCondition}, plus ${suffix} – (SB-UQ)`
-        : `Recommend: conditional offer based on ${bespokeDegreeCondition} – (SB-UQ)`;
+        ? `Recommend: Conditional Offer based on ${bespokeDegreeCondition} + ${suffix} – (SB-UQ)`
+        : `Recommend: Conditional Offer based on ${bespokeDegreeCondition} – (SB-UQ)`;
     } else {
       recommendationText = `Recommend: conditional offer based on ${extraOfferConditions.join(" + ")} – (SB-UQ)`;
     }
