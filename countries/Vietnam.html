@@ -757,10 +757,10 @@
     } else if (isPursuing) {
       const suffix = extraOfferConditions.slice(1).join(" + ");
       recommendationText = suffix
-        ? `Recommend: Conditional Offer based on ${bespokeDegreeCondition}, plus ${suffix} – (SB-UQ)`
-        : `Recommend: Conditional Offer based on ${bespokeDegreeCondition} – (SB-UQ)`;
+        ? `Recommend: conditional offer based on ${bespokeDegreeCondition}, plus ${suffix} – (SB-UQ)`
+        : `Recommend: conditional offer based on ${bespokeDegreeCondition} – (SB-UQ)`;
     } else {
-      recommendationText = `Recommend: Conditional Offer based on ${extraOfferConditions.join(" + ")} – (SB-UQ)`;
+      recommendationText = `Recommend: conditional offer based on ${extraOfferConditions.join(" + ")} – (SB-UQ)`;
     }
 
     // Build Assessment Note Text
@@ -809,8 +809,9 @@
     } else {
       const dateToCompleted = endDate ? formatMonthYearLabel(endDate, "MM/YYYY") : "MM/YYYY";
       const yearCompleted = extractYear(endDate, "YEAR");
+      const completedVerb = degreeCert === "Not Provided" ? "Completed" : "Awarded";
       acadStr += `Attended ${university}, Vietnam (${dateFromStr} to ${dateToCompleted}) which is a recognised ${universityType} HEI (ENIC). A Bachelor degree (Bang tot nghiep dai hoc / Bằng Cử Nhân) is considered comparable to a UK Bachelor degree.\n\n`;
-      acadStr += `Awarded (${awardCertText}) a degree of Bachelor in ${degreeSubject} (${yearCompleted}). Uploaded transcript displays a CGPA of ${cgpaDisplay}.`;
+      acadStr += `${completedVerb} (${awardCertText}) a degree of Bachelor in ${degreeSubject} (${yearCompleted}). Uploaded transcript displays a CGPA of ${cgpaDisplay}.`;
     }
 
     // Document status wording
