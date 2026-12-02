@@ -1,4 +1,13 @@
-// courses.js
+// courses.js — Shared QUB course list, IELTS requirements, and deposit deadlines
+const COURSE_GROUPS = {
+  happ: { label: "HAPP (Arts, Humanities and Social Sciences)" },
+  law: { label: "Law (School of Law)" },
+  nbe: { label: "NBE (Natural and Built Environment)" },
+  qbs: { label: "QBS (Queen's Business School)" },
+  eeecs: { label: "EEECS (Electronics, Electrical Engineering and Computer Science)" },
+  pharmacy: { label: "Pharmacy (School of Pharmacy)" }
+};
+
 const COURSES = [
   // ---- HAPP ----
   { school: "happ", track: "intl", name: "Anthropology MA", ao: "Danielle", ielts: "6.0 (5.5)", deposit: "No", deadline: "" },
@@ -57,3 +66,88 @@ const COURSES = [
   // ---- PHARMACY ----
   { school: "pharmacy", track: "intl", name: "Industrial Pharmaceutics MSC", ao: "Grace", ielts: "6.0 (5.5)", deposit: "Yes", deadline: "31st August" }
 ];
+
+function populateCourseSelect(selectElement, defaultCourseName = "") {
+  if (!selectElement) return;
+
+  const grouped = {};
+  Object.keys(COURSE_GROUPS).forEach(schoolKey => {
+    grouped[schoolKey] = {
+      label: COURSE_GROUPS[schoolKey].label,
+      items: []
+    };
+  });
+
+  COURSES.forEach(course => {
+    if (!grouped[course.school]) {
+      grouped[course.school] = {
+        label: course.school.toUpperCase(),
+        items: []
+      };
+    }
+    grouped[course.school].items.push(course);
+  });
+
+  let html = "";
+  Object.keys(grouped).forEach(schoolKey => {
+    const group = grouped[schoolKey];
+    if (group.items.length > 0) {
+      html += `<optgroup label="${group.label}">`;
+      group.items.forEach(course => {
+        const selectedAttr = defaultCourseName && course.name === defaultCourseName ? " selected" : "";
+        html += `<option value="${course.name}"${selectedAttr}>${course.name}</option>`;
+      });
+      html += `</optgroup>`;
+    }
+  });
+
+  selectElement.innerHTML = html;
+}
+
+function findCourseByName(courseName) {
+  return COURSES.find(c => c.name === courseName) || COURSES[0];
+}
+
+// Resolves deposit requirement & deadline using course default + optional form override ("Auto" | "Yes" | "No")
+function getCourseDepositInfo(courseObj, depositOverride = "Auto") {
+  const defaultRequired = Boolean(courseObj && courseObj.deposit === "Yes");
+  const required =
+    depositOverride === "Auto"
+      ? defaultRequired
+      : depositOverride === "Yes";
+
+  const deadline = (courseObj && courseObj.deadline && courseObj.deadline.trim())
+    ? courseObj.deadline.trim()
+    : "31st January 2027";
+
+  return {
+    required,
+    defaultRequired,
+    deadline,
+    label: required ? `Deposit (£1000 by ${deadline})` : ""
+  };
+}
+
+// Optional helper to update all courses in a school (e.g., setDepositBySchool("qbs", "Yes", "31st August"))
+function setDepositBySchool(school, depositValue, deadlineValue = null) {
+  COURSES.forEach(course => {
+    if (course.school === school) {
+      course.deposit = depositValue;
+      if (deadlineValue !== null) {
+        course.deadline = deadlineValue;
+      }
+    }
+  });
+}
+
+// Optional helper to update all courses in a track (e.g., setDepositByTrack("gift", "Yes", "15th September"))
+function setDepositByTrack(track, depositValue, deadlineValue = null) {
+  COURSES.forEach(course => {
+    if (course.track === track) {
+      course.deposit = depositValue;
+      if (deadlineValue !== null) {
+        course.deadline = deadlineValue;
+      }
+    }
+  });
+}
