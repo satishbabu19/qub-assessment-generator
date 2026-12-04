@@ -736,17 +736,18 @@
       const completedVerb = bachCert === "Not Provided" ? "Completed" : "Awarded";
       acadStr =
         `Attended ${uniName}, Ghana (${startDate} to ${endDate}) which is a recognised ${sector} HEI (ENIC). A Bachelor Honours degree is considered comparable to a UK Bachelor Hns degree.\n\n` +
-        `${completedVerb} a Bachelor degree in ${degreeSubject} (${endYear}). Uploaded transcript displays a classification of ${classification}.\n${docLine}`;
+        `${completedVerb} a ${degreeSubject} (${endYear}). Uploaded transcript displays a classification of ${classification}.\n${docLine}`;
     } else {
       acadStr =
         `Attending ${uniName}, Ghana (${startDate} to ${endDate}) which is a recognised ${sector} HEI (ENIC). A Bachelor Honours degree is considered comparable to a UK Bachelor Hns degree.\n\n` +
-        `Due to complete a Bachelor degree in ${degreeSubject} (${endYear}). Uploaded transcript displays a classification to date of ${classification}.\n${docLine}`;
+        `Due to complete a ${degreeSubject} (${endYear}). Uploaded transcript displays a classification to date of ${classification}.\n${docLine}`;
     }
     noteParts.push(acadStr);
 
     // 3. Ghana Equivalency Scale (55% removed)
     const scaleBlock =
       "For this institution:\n" +
+      "a First Class Hns is considered comparable to a UK First Class\n" +
       "a 2.1 Hns is considered comparable to a UK 2.1 standard\n" +
       "a 2.2 Hns to a UK 2.2 standard.";
     noteParts.push(scaleBlock);
