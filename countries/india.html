@@ -606,8 +606,19 @@
     return monthStr;
   }
 
+  function getTierDegreeRequirement(tier) {
+    if (tier === "1") {
+      return "Bachelor degree with CGPA of 5.5 out of 10.0";
+    }
+    if (tier === "2" || tier === "3") {
+      return "Bachelor degree with CGPA of 6.0 out of 10.0";
+    }
+    return "Bachelor degree with XX% / XX CGPA";
+  }
+
   function generateNotes() {
     const status = document.getElementById("status").value;
+    const isPursuing = status === "Pursuing";
     const universityType = document.getElementById("universityType").value;
     const university = document.getElementById("university").value.trim() || "[University Name]";
     const tierCategory = document.getElementById("tierCategory").value;
@@ -654,12 +665,13 @@
     }
 
     // Condition evaluations
+    const tierDegreeReq = getTierDegreeRequirement(tierCategory);
     let academicCondition = "";
-    if (status === "Pursuing") {
+    if (isPursuing) {
       if (transcripts === "Not Provided" && degreeCert === "Not Provided") {
-        academicCondition = "Successful Completion of Bachelor degree with XX% / XX CGPA + OS Verify Quals India";
+        academicCondition = `Successful Completion of ${tierDegreeReq} + OS Verify Quals India`;
       } else {
-        academicCondition = "Successful Completion of Bachelor degree with XX% / XX CGPA";
+        academicCondition = `Successful Completion of ${tierDegreeReq}`;
       }
     } else if (status === "Complete") {
       if (transcripts === "Not Provided" || degreeCert === "Not Provided") {
@@ -707,34 +719,29 @@
       noteParts.push(engStr);
     }
 
-    // Dynamic Format for Percentage / CGPA / Marks
+    // Dynamic Format for Percentage / CGPA / Marks (completed degrees only)
     let scoreDisplayStr = "";
     const numScore = parseFloat(cgpa);
     const numTotal = parseFloat(totalCgpa);
 
-    if (!isNaN(numScore) && !isNaN(numTotal)) {
-      if (numTotal === 100) {
-        // Percentage Case
-        scoreDisplayStr = `Uploaded Transcript displays an overall score of ${cgpa}%`;
-      } else if (numTotal <= 10) {
-        // CGPA Case
-        scoreDisplayStr = `Uploaded Transcript displays an overall CGPA of ${cgpa} out of ${totalCgpa}`;
-      } else {
-        // Marks Case
-        const pct = ((numScore / numTotal) * 100).toFixed(2);
-        if (status === "Complete") {
-          scoreDisplayStr = `Uploaded Transcript displays an overall score of ${cgpa} out of ${totalCgpa} (Avg - ${pct}% - Manual calculation)`;
+    if (!isPursuing) {
+      if (!isNaN(numScore) && !isNaN(numTotal)) {
+        if (numTotal === 100) {
+          scoreDisplayStr = `Uploaded Transcript displays an overall score of ${cgpa}%`;
+        } else if (numTotal <= 10) {
+          scoreDisplayStr = `Uploaded Transcript displays an overall CGPA of ${cgpa} out of ${totalCgpa}`;
         } else {
-          scoreDisplayStr = `Uploaded Transcript displays an overall score of ${cgpa} out of ${totalCgpa}`;
+          const pct = ((numScore / numTotal) * 100).toFixed(2);
+          scoreDisplayStr = `Uploaded Transcript displays an overall score of ${cgpa} out of ${totalCgpa} (Avg - ${pct}% - Manual calculation)`;
         }
+      } else {
+        scoreDisplayStr = cgpa ? `Uploaded Transcript displays an overall score of ${cgpa}%` : `Uploaded Transcript displays an overall score of XX%`;
       }
-    } else {
-      scoreDisplayStr = cgpa ? `Uploaded Transcript displays an overall score of ${cgpa}%` : `Uploaded Transcript displays an overall score of XX%`;
     }
 
     // Determine completion verb prefix based on status and degreeCert status
     let completionPrefix = "";
-    if (status === "Complete") {
+    if (!isPursuing) {
       completionPrefix = (degreeCert === "Provided") ? "Awarded" : "Completed";
     } else {
       completionPrefix = "Due to complete";
@@ -745,16 +752,18 @@
     let endFormatted = formatDateMMYYYY(endDate);
 
     let acadStr = "";
-    if (status === "Complete") {
+    if (!isPursuing) {
       acadStr += `Attended ${university}, India (${startFormatted} to ${endFormatted}) which is a recognized ${universityType} University (ENIC) and an AEI Section ${tierCategory} ranked HEI. A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n`;
       acadStr += `${completionPrefix} a ${degreeSubject} (${endFormatted}). ${scoreDisplayStr}.\n`;
     } else {
       acadStr += `Attending ${university}, India (${startFormatted} to ${endFormatted}) which is a recognized ${universityType} University (ENIC) and an AEI Section ${tierCategory} ranked HEI. A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n`;
-      acadStr += `${completionPrefix} a ${degreeSubject} (${endFormatted}). ${scoreDisplayStr}.\n`;
+      acadStr += `${completionPrefix} a ${degreeSubject} (${endFormatted}).\n`;
     }
 
     // Document status
-    if (transcripts === "Provided" && degreeCert === "Provided") {
+    if (isPursuing && transcripts === "Not Provided" && degreeCert === "Not Provided") {
+      acadStr += "Transcripts and degree award certificate are missing.";
+    } else if (transcripts === "Provided" && degreeCert === "Provided") {
       acadStr += "Transcripts and degree award certificates are provided.";
     } else if (transcripts === "Provided") {
       acadStr += "Transcripts provided. Final degree award certificate is missing.";
@@ -766,6 +775,23 @@
 
     noteParts.push(acadStr);
 
+    // 3. Institution Equivalency
+    let scaleStr = `For this institution: \n`;
+    if (tierCategory === "1") {
+      scaleStr += "An Indian First Class with Distinction or 70% is considered comparable to a UK First Class\n" +
+                  "6.0/10.0 or 58% is considered comparable to a UK 2.1 standard\n" +
+                  "5.5/10.0 or 53% to a UK 2.2 standard.";
+    } else {
+      scaleStr += "An Indian First Class with Distinction or 70% is considered comparable to a UK First Class\n" +
+                  "6.5/10.0 or 60% is considered comparable to a UK 2.1 standard\n" +
+                  "6.0/10.0 or 55% to a UK 2.2 standard.";
+    }
+    noteParts.push(scaleStr);
+
+    // 4. Standard Result, Quantitative Modules / MBA Details, and Final Recommendation
+    let postScaleLines = [];
+    postScaleLines.push(`This Bachelor degree is considered comparable to a UK ${ukClass} standard.`);
+
     // Course-specific note: Business Analytics Quantitative Modules
     if (isBusinessAnalyticsCourse(courseObj)) {
       let quantDetail = "";
@@ -776,7 +802,7 @@
       }
 
       if (quantDetail) {
-        noteParts.push(`Quantitative Modules - ${quantDetail}.`);
+        postScaleLines.push(`Quantitative Modules - ${quantDetail}.`);
       }
     }
 
@@ -796,29 +822,15 @@
         mbaLines.push(`3 years Work experience - ${workExpDetail}`);
       }
       if (mbaLines.length > 0) {
-        noteParts.push(mbaLines.join("\n"));
+        postScaleLines.push(mbaLines.join("\n"));
       }
     }
 
-    // 3. Institution Equivalency
-    let scaleStr = `For this institution: \n`;
-    if (tierCategory === "1") {
-      scaleStr += "An Indian First Class with Distinction or 70% is considered comparable to a UK First Class\n" +
-                  "6.0/10.0 or 58% is considered comparable to a UK 2.1 standard\n" +
-                  "5.5/10.0 or 53% to a UK 2.2 standard.";
-    } else {
-      scaleStr += "An Indian First Class with Distinction or 70% is considered comparable to a UK First Class\n" +
-                  "6.5/10.0 or 60% is considered comparable to a UK 2.1 standard\n" +
-                  "6.0/10.0 or 55% to a UK 2.2 standard.";
-    }
-    noteParts.push(scaleStr);
-
-    // 4. Standard Result & Final Recommendation
-    let finalClassStr = `This Bachelor degree is considered comparable to a UK ${ukClass} standard.`;
     if (recommendationText) {
-      finalClassStr += `\n\n${recommendationText}`;
+      postScaleLines.push(recommendationText);
     }
-    noteParts.push(finalClassStr);
+
+    noteParts.push(postScaleLines.join("\n\n"));
 
     // Render outputs
     document.getElementById("recommendationOutput").value = recommendationText;
