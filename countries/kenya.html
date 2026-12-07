@@ -95,8 +95,7 @@
             <select id="uniType">
               <option value="Public Chartered">Public Chartered</option>
               <option value="Private">Private</option>
-              <option value="Public Chartered / Private">Public Chartered / Private</option>
-            </select>
+              </select>
           </div>
           <div class="form-group">
             <label for="university">University Name</label>
@@ -466,7 +465,7 @@
     // 2. Academic & Document Check
     let docLine = "";
     if (bachTranscript === "Provided" && bachCert === "Provided") {
-      docLine = "Transcript and final degree award certificates are provided.";
+      docLine = "Transcript provided. Final degree award certificate is provided.";
     } else if (bachTranscript === "Provided") {
       docLine = "Transcript provided. Final degree award certificate is not provided.";
     } else if (bachCert === "Provided") {
@@ -475,16 +474,24 @@
       docLine = "Transcript and final degree award certificates are not provided.";
     }
 
+    const scaleBlock =
+      "For this institution:\n" +
+      "Bachelor degree with First Class with 70-100% is considered comparable to a UK First Class\n" +
+      "Bachelor degree with 2.1 with 60-69% is considered comparable to a UK 2.1.\n" +
+      "Bachelor degree with 2.2 with 50-59% is considered comparable to a UK 2.2.";
+
     if (!isOngoing) {
       const completedVerb = bachCert === "Not Provided" ? "Completed" : "Awarded";
       noteParts.push(
         `Attended ${uniName}, Kenya (${startDate} to ${endDate}) which is a recognised ${uniType} HEI (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-        `${completedVerb} a ${degreeSubject} (${endDate}). Uploaded transcript displays ${classification} with a score of ${avgScore}.\n${docLine}`
+        `${completedVerb} a ${degreeSubject} (${endDate}). Uploaded transcript displays ${classification} with a score of ${avgScore}%.\n${docLine}\n\n` +
+        scaleBlock
       );
     } else {
       noteParts.push(
         `Attending ${uniName}, Kenya (${startDate} to ${endMonthYear}) which is a recognised ${uniType} HEI (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-        `Due to complete a ${degreeSubject} (${endMonthYear}). Current/latest score provided: ${avgScore} (${classification}).\n${docLine}`
+        `Due to complete a ${degreeSubject} (${endMonthYear}). Current/latest score provided: ${avgScore} (${classification})%.\n${docLine}\n\n` +
+        scaleBlock
       );
     }
 
