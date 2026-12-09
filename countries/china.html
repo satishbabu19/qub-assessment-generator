@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"> 
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,59 +14,65 @@
     --qub-red: #8f0e20; --qub-red-bright: #b8142c; --qub-gold: #d9a91a; --danger: #c0392b;
     --radius: 14px; --font-display: 'Fraunces', Georgia, serif; --font-body: 'IBM Plex Sans', sans-serif; --font-mono: 'IBM Plex Mono', monospace;
   }
-  * { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(222, 41, 16, 0.2), transparent 60%), var(--bg); color: var(--text); font-family: var(--font-body); min-height: 100vh; }
-  a { color: inherit; text-decoration: none; } button { font-family: inherit; cursor: pointer; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
-  header { padding: 52px 0 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(222, 41, 16, 0.2), transparent 60%), var(--bg);
+    color: var(--text); font-family: var(--font-body); min-height: 100vh; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { width: 100%; max-width: min(1280px, 94vw); margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px) clamp(48px, 8vw, 88px); }
+  header { padding: clamp(24px, 5vw, 52px) 0 0; }
   .nav-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text-dim); padding: 8px 16px; border-radius: 999px; font-family: var(--font-mono); font-size: 13px; transition: .15s ease; }
+  .back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text-dim); padding: 8px 16px; border-radius: 999px; font-family: var(--font-mono); font-size: clamp(11.5px, 1.3vw, 13px); transition: .15s ease; }
   .back-btn:hover { border-color: var(--qub-gold); color: var(--qub-gold); }
-  .brand-row { display: flex; align-items: center; gap: 18px; }
-  .brand-row img { height: 34px; width: auto; filter: brightness(0) invert(1) opacity(0.92); }
+  .brand-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 18px; }
+  .brand-row img { height: clamp(26px, 3.5vw, 34px); width: auto; filter: brightness(0) invert(1) opacity(0.92); }
   .brand-row .divider { width: 1px; height: 28px; background: var(--line); }
-  .brand-row .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
-  h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 5vw, 44px); line-height: 1.08; margin: 20px 0 10px; letter-spacing: -0.01em; }
+  .brand-row .kicker { font-family: var(--font-mono); font-size: clamp(10px, 1.1vw, 11px); letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 4.5vw, 44px); line-height: 1.08; margin: 20px 0 10px; letter-spacing: -0.01em; }
   h1 em { font-style: italic; color: var(--qub-gold); }
-  .subtitle { color: var(--text-dim); font-size: 15px; line-height: 1.6; max-width: 58ch; margin: 0 0 28px; }
-  .cn-flag-bar { height: 4px; width: 100%; background: linear-gradient(90deg, #de2910 0% 80%, #ffde00 100%); border-radius: 2px; margin-bottom: 28px; opacity: .9; }
-  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 32px; }
-  @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
-  .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
-  .card-title { font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--qub-gold); border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: center; }
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
-  .form-group label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-dim); }
-  .form-group input, .form-group select { background: var(--bg-input); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--text); font-family: var(--font-body); font-size: 13.5px; outline: none; transition: border-color .15s; }
+  .subtitle { color: var(--text-dim); font-size: clamp(13.5px, 1.6vw, 15px); line-height: 1.6; max-width: 65ch; margin: 0 0 24px; }
+  .cn-flag-bar { height: 4px; width: 100%; background: linear-gradient(90deg, #de2910 0% 80%, #ffde00 100%); border-radius: 2px; margin-bottom: clamp(20px, 3vw, 32px); opacity: .9; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(14px, 2.2vw, 24px); margin-bottom: clamp(24px, 3.5vw, 36px); }
+  .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.5vw, 24px); display: flex; flex-direction: column; gap: clamp(12px, 1.6vw, 16px); min-width: 0; }
+  .card-title { font-family: var(--font-display); font-size: clamp(16px, 2vw, 18px); font-weight: 500; color: var(--qub-gold); border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: center; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .form-group label { font-family: var(--font-mono); font-size: clamp(10px, 1.1vw, 11px); letter-spacing: .05em; text-transform: uppercase; color: var(--text-dim); }
+  .form-group input, .form-group select { width: 100%; min-width: 0; background: var(--bg-input); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--text); font-family: var(--font-body); font-size: clamp(13px, 1.4vw, 13.5px); outline: none; transition: border-color .15s; }
   .form-group input:focus, .form-group select:focus { border-color: var(--qub-red-bright); }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .output-section { margin-top: 10px; display: flex; flex-direction: column; gap: 20px; }
-  .output-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-  .output-header { display: flex; justify-content: space-between; align-items: center; }
-  .output-header h3 { font-family: var(--font-display); margin: 0; font-size: 17px; color: var(--text); }
-  textarea.output-box { width: 100%; min-height: 220px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--qub-gold); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; padding: 14px; resize: vertical; outline: none; }
-  .rec-box { min-height: auto; color: #4cd964; }
-  .btn-group { display: flex; gap: 10px; justify-content: flex-end; }
-  .btn { background: var(--bg-card); border: 1px solid var(--line); color: var(--text); padding: 8px 16px; border-radius: 8px; font-size: 12.5px; font-family: var(--font-mono); transition: .15s ease; display: inline-flex; align-items: center; gap: 6px; }
+  .field-hint { font-family: var(--font-mono); font-size: 10.5px; color: var(--qub-gold); min-height: 14px; }
+  .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; }
+  .output-section { margin-top: 10px; display: flex; flex-direction: column; gap: clamp(14px, 2vw, 20px); }
+  .output-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.4vw, 22px); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .output-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .output-header h3 { font-family: var(--font-display); margin: 0; font-size: clamp(15.5px, 1.9vw, 17px); color: var(--text); }
+  textarea.output-box { width: 100%; min-height: clamp(180px, 28vh, 260px); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--qub-gold); font-family: var(--font-mono); font-size: clamp(11.5px, 1.35vw, 12.5px); line-height: 1.6; padding: clamp(12px, 1.8vw, 16px); resize: vertical; outline: none; }
+  .rec-box { min-height: clamp(56px, 9vh, 76px); color: #4cd964; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+  .btn { background: var(--bg-card); border: 1px solid var(--line); color: var(--text); padding: 8px 16px; border-radius: 8px; font-size: clamp(11.5px, 1.3vw, 12.5px); font-family: var(--font-mono); transition: .15s ease; display: inline-flex; align-items: center; gap: 6px; }
   .btn:hover { border-color: var(--qub-gold); color: var(--qub-gold); }
   .btn.primary { background: var(--qub-red); border-color: var(--qub-red-bright); color: #fff; }
   .btn.primary:hover { background: var(--qub-red-bright); }
   .btn.danger { border-color: var(--danger); color: #e74c3c; }
   .btn.danger:hover { background: var(--danger); color: #fff; }
-  footer { border-top: 1px solid var(--line-soft); padding-top: 22px; margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  footer { border-top: 1px solid var(--line-soft); padding-top: 22px; margin-top: clamp(28px, 5vw, 44px); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
   .footer-sub { font-size: 12px; color: var(--text-faint); }
-  .footer-credit { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--qub-gold); margin: 0; }
+  .footer-credit { font-family: var(--font-display); font-size: clamp(20px, 2.8vw, 24px); font-weight: 500; color: var(--qub-gold); margin: 0; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="nav-row"><a href="../" class="back-btn">&larr; Back to Homepage</a></div>
+    <div class="nav-row"><a href="../" class="back-btn">← Back to Homepage</a></div>
     <div class="brand-row">
       <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Queen%E2%80%99s_Red_Log.svg" alt="Queen's University Belfast">
       <div class="divider"></div>
-      <span class="kicker">Admissions &middot; China Assessment</span>
+      <span class="kicker">Admissions · China Assessment (2027)</span>
     </div>
     <h1>China Assessment <em>Note Generator</em></h1>
-    <p class="subtitle">Complete evaluation tool for qualifications from China, including QS Tier 1, MoE Tier 2, and Independent/Affiliated College Tier 3 classifications.</p>
+    <p class="subtitle">Evaluation tool for qualifications from China, including QS Tier 1, MoE Tier 2, and Independent/Affiliated College Tier 3 classifications.</p>
     <div class="cn-flag-bar"></div>
   </header>
 
@@ -75,12 +81,14 @@
       <!-- Academic Background -->
       <div class="card">
         <div class="card-title">Academic Background</div>
-        
+
         <div class="form-group">
           <label for="tierCategory">Tier Category & Status</label>
           <select id="tierCategory" onchange="generateNotes()">
             <option value="t1_complete">Tier 1 - Degree Complete</option>
             <option value="t2_complete">Tier 2 - Degree Complete</option>
+            <option value="t2_aff_t1_complete">Tier 2 (Affiliated to Tier 1 HEI) - Degree Complete</option>
+            <option value="t3_aff_t2_complete">Tier 3 (Affiliated to Tier 2 HEI) - Degree Complete</option>
             <option value="t1_ongoing">Tier 1 - Degree Ongoing</option>
             <option value="t2_ongoing">Tier 2 - Degree Ongoing</option>
             <option value="t2_aff_t1_ongoing">Tier 2 (Affiliated to Tier 1 HEI) - Ongoing</option>
@@ -90,7 +98,12 @@
 
         <div class="form-group">
           <label for="university">University Name</label>
-          <input type="text" id="university" placeholder="e.g. Tsinghua University / Peking University">
+          <input type="text" id="university" placeholder="e.g. China Women's University">
+        </div>
+
+        <div id="tier1RankGroup" class="form-group">
+          <label for="qsRankType">Tier 1 Ranking & Type (in brackets)</label>
+          <input type="text" id="qsRankType" placeholder="e.g. 14 (Chinese language universities)">
         </div>
 
         <div id="parentUniGroup" class="form-group" style="display:none;">
@@ -122,9 +135,10 @@
           <div class="form-group">
             <label for="ukClass">UK Equivalent Result</label>
             <select id="ukClass">
-              <option value="2.1">2.1 Standard</option>
+              <option value="First">First Class Standard</option>
+              <option value="2.1" selected>2.1 Standard</option>
               <option value="2.2">2.2 Standard</option>
-              <option value="2.2 with 55%">2.2 Standard with 55%</option>
+              <option value="Below 2.2">Below 2.2</option>
             </select>
           </div>
         </div>
@@ -132,7 +146,7 @@
 
       <!-- Course & Document Check -->
       <div class="card">
-        <div class="card-title">Course & English Details</div>
+        <div class="card-title">Course & Document Check</div>
 
         <div class="row-2">
           <div class="form-group">
@@ -142,16 +156,31 @@
           <div class="form-group">
             <label for="deposit">Deposit Required</label>
             <select id="deposit" onchange="generateNotes()">
-              <option value="Auto" selected>Auto (Yes for China)</option>
+              <option value="Auto" selected>Auto (from Course)</option>
               <option value="Yes">Yes</option>
               <option value="No">No</option>
             </select>
+            <span class="field-hint" id="depositCourseHint"></span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="englishStatus">English Status</label>
+            <select id="englishStatus" onchange="generateNotes()">
+              <option value="Met">Met</option>
+              <option value="Not Met">Not Met</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="englishTestScore">Test Score / Details</label>
+            <input type="text" id="englishTestScore" placeholder="e.g. IELTS 6.5 (6.0)">
           </div>
         </div>
 
         <div class="form-group">
-          <label for="englishReq">English Requirement</label>
-          <input type="text" id="englishReq" value="IELTS 6.5 (5.5)" placeholder="e.g. IELTS 6.5 (5.5)">
+          <label for="offerConditionReq">Bespoke Degree Requirement (Ongoing)</label>
+          <input type="text" id="offerConditionReq" placeholder="e.g. 75% overall average">
         </div>
 
         <div class="card-title" style="margin-top:8px;">Document Verification</div>
@@ -161,14 +190,14 @@
             <label for="bachTranscript">Bachelor Transcripts</label>
             <select id="bachTranscript" onchange="generateNotes()">
               <option value="Provided">Provided</option>
-              <option value="Not provided">Not provided</option>
+              <option value="Not Provided">Not Provided</option>
             </select>
           </div>
           <div class="form-group">
             <label for="bachCert">Bachelor Degree Cert</label>
             <select id="bachCert" onchange="generateNotes()">
               <option value="Provided">Provided</option>
-              <option value="Not provided">Not provided</option>
+              <option value="Not Provided">Not Provided</option>
             </select>
           </div>
         </div>
@@ -200,7 +229,7 @@
   </div>
 
   <footer>
-    <span class="footer-sub">QUB Assessment Notes Generator &middot; China Module</span>
+    <span class="footer-sub">QUB Assessment Notes Generator · China 2027 Module</span>
     <h2 class="footer-credit">Made by Satish 🇨🇳</h2>
   </footer>
 </div>
@@ -208,7 +237,7 @@
 <script>
   const STORAGE_KEY = "qub_china_form_data";
   const COURSES = [
-    // ---- HAPP ----//
+    // ---- HAPP ----
     { school:"happ", track:"intl", name:"Anthropology MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
     { school:"happ", track:"intl", name:"Conflict Transformation and Social Justice MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
     { school:"happ", track:"intl", name:"Geopolitics MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
@@ -228,39 +257,39 @@
     { school:"law", track:"intl", name:"Law and Technology LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
     { school:"law", track:"intl", name:"Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
     // ---- NBE ----
-    { school:"nbe", track:"intl", name:"Construction and Project Management with Industrial Internship MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"nbe", track:"intl", name:"Construction and Project Management MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
+    { school:"nbe", track:"intl", name:"Construction and Project Management with Industrial Internship MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"nbe", track:"intl", name:"Construction and Project Management MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
     { school:"nbe", track:"gift", name:"Construction and Project Management MSC [GIFT City]", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
     // ---- QBS ----
-    { school:"qbs", track:"intl", name:"Accounting, Finance and Analytics MSC", ao:"Elaine", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Actuarial Science MSC", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"AI in Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Business Analytics MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Digital Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Digital Marketing and Analytics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Finance and Trading MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Finance MSCFIN", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Financial Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Financial Risk Management MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Human Resource Management MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"International Business MSC", ao:"Gráinne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Management MSC", ao:"Fiona", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Marketing MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Master of Business Administration (with Internship) MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Master of Business Administration MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Supply Chain and Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"Technology Management MSC", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    { school:"qbs", track:"intl", name:"People Analytics MSC", ao:"Grainne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
+    { school:"qbs", track:"intl", name:"Accounting, Finance and Analytics MSC", ao:"Elaine", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Actuarial Science MSC", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"AI in Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Business Analytics MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Digital Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Digital Marketing and Analytics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Finance and Trading MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Finance MSCFIN", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Financial Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Financial Risk Management MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Human Resource Management MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"International Business MSC", ao:"Gráinne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Management MSC", ao:"Fiona", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Marketing MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Master of Business Administration (with Internship) MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Master of Business Administration MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Supply Chain and Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Technology Management MSC", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"People Analytics MSC", ao:"Grainne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
     { school:"qbs", track:"gift", name:"Business Analytics MSC [GIFT City]", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
     { school:"qbs", track:"gift", name:"Finance MSCFIN [GIFT City]", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
     { school:"qbs", track:"gift", name:"Financial Analytics MSC [GIFT City]", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
     { school:"qbs", track:"gift", name:"AI in Business MSC [GIFT City]", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
     // ---- EEECS ----
-    { school:"eeecs", track:"intl", name:"Artificial Intelligence MSC", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
+    { school:"eeecs", track:"intl", name:"Artificial Intelligence MSC", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
     { school:"eeecs", track:"gift", name:"Artificial Intelligence MSC [GIFT City]", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
-    { school:"eeecs", track:"intl", name:"Data Science and Artificial Intelligence (AI)", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
-    // ---- PHARMACY ----//
-    { school:"pharmacy", track:"intl", name:"Industrial Pharmaceutics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th November" },
+    { school:"eeecs", track:"intl", name:"Data Science and Artificial Intelligence (AI)", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    // ---- PHARMACY ----
+    { school:"pharmacy", track:"intl", name:"Industrial Pharmaceutics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" }
   ];
 
   function populateCourseDropdown() {
@@ -268,114 +297,273 @@
     courseSelect.innerHTML = COURSES.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
   }
 
-  function getMonthYearText(monthStr) {
-    if (!monthStr) return "July 2026";
-    const [year, month] = monthStr.split('-');
-    const dateObj = new Date(year, parseInt(month) - 1);
-    return `${dateObj.toLocaleString('en-US', { month: 'long' })} ${year}`;
+  function getSelectedCourse() {
+    const courseName = document.getElementById("course").value;
+    return COURSES.find(c => c.name === courseName) || COURSES[0];
   }
 
-  function formatDateMMYYYY(monthStr) {
-    if (!monthStr) return "09/2022";
-    const parts = monthStr.split('-');
-    return `${parts[1]}/${parts[0]}`;
+  function resolveDeposit(courseObj, depositMode) {
+    const defaultRequired = Boolean(courseObj && courseObj.deposit === "Yes");
+    const required = depositMode === "Auto" ? defaultRequired : depositMode === "Yes";
+    const deadline = (courseObj && courseObj.deadline && courseObj.deadline.trim()) || "31st January 2027";
+    return {
+      required,
+      defaultRequired,
+      deadline,
+      label: required ? `Deposit (£1000 by ${deadline})` : ""
+    };
+  }
+
+  function getMonthYearText(monthStr, fallback = "MONTH YYYY") {
+    if (!monthStr) return fallback;
+    const parts = monthStr.split("-");
+    if (parts.length !== 2) return fallback;
+    const year = parseInt(parts[0], 10);
+    const monthIdx = parseInt(parts[1], 10) - 1;
+    if (isNaN(year) || isNaN(monthIdx) || monthIdx < 0 || monthIdx > 11) return fallback;
+    const dateObj = new Date(year, monthIdx);
+    return `${dateObj.toLocaleString("en-US", { month: "long" })} ${year}`;
+  }
+
+  function formatDateMMYYYY(monthStr, fallback = "MM/YYYY") {
+    if (!monthStr) return fallback;
+    const parts = monthStr.split("-");
+    if (parts.length === 2) {
+      return `${parts[1]}/${parts[0]}`;
+    }
+    return monthStr;
+  }
+
+  function formatComparableSentence(ukClass) {
+    if (!ukClass) return "";
+    if (ukClass === "Below 2.2") {
+      return "This Bachelor degree is considered comparable to below UK 2.2.";
+    }
+    return `This Bachelor degree is considered comparable to a UK ${ukClass} standard.`;
+  }
+
+  function buildTier1RankingClause(qsRankType) {
+    const clean = (qsRankType || "").trim();
+    if (!clean) {
+      return "listed on the QS tier 1 ranking spreadsheet";
+    }
+    return `ranked ${clean} & listed on the QS tier 1 ranking spreadsheet`;
   }
 
   function generateNotes() {
     const tierCategory = document.getElementById("tierCategory").value;
+    const isTier1 = tierCategory === "t1_complete" || tierCategory === "t1_ongoing";
+    const tier1Group = document.getElementById("tier1RankGroup");
     const parentGroup = document.getElementById("parentUniGroup");
-    parentGroup.style.display = (tierCategory.includes("aff")) ? "block" : "none";
 
-    const uni = document.getElementById("university").value.trim() || "XXX";
-    const parentUni = document.getElementById("parentUniversity").value.trim() || "XXX";
-    const startDate = formatDateMMYYYY(document.getElementById("startDate").value);
-    const endDate = formatDateMMYYYY(document.getElementById("endDate").value);
-    const endMonthYear = getMonthYearText(document.getElementById("endDate").value);
-    const degreeSubject = document.getElementById("degreeSubject").value.trim() || "XXX";
-    const avgScore = document.getElementById("avgScore").value.trim() || "XXX%";
+    tier1Group.style.display = isTier1 ? "flex" : "none";
+    parentGroup.style.display = tierCategory.includes("aff") ? "flex" : "none";
+
+    const isOngoing = tierCategory.includes("ongoing");
+    const uni = document.getElementById("university").value.trim() || "[University Name]";
+    const qsRankType = document.getElementById("qsRankType").value.trim();
+    const tier1Clause = buildTier1RankingClause(qsRankType);
+    const parentUni = document.getElementById("parentUniversity").value.trim() || "[Parent University Name]";
+    const startDate = formatDateMMYYYY(document.getElementById("startDate").value, "MM/YYYY");
+    const endDate = formatDateMMYYYY(document.getElementById("endDate").value, isOngoing ? "MM/2027" : "MM/YYYY");
+    const endMonthYear = getMonthYearText(document.getElementById("endDate").value, isOngoing ? "2027" : "MONTH YYYY");
+    const degreeSubject = document.getElementById("degreeSubject").value.trim() || "[Degree Subject]";
+    const avgScore = document.getElementById("avgScore").value.trim() || "XX%";
     const ukClass = document.getElementById("ukClass").value;
-    const englishReq = document.getElementById("englishReq").value || "IELTS 6.5 (5.5)";
-    
-    let isDepositRequired = document.getElementById("deposit").value === "No" ? false : true;
+
+    const courseObj = getSelectedCourse();
+    const depositMode = document.getElementById("deposit").value;
+    const depositInfo = resolveDeposit(courseObj, depositMode);
+
+    const hintEl = document.getElementById("depositCourseHint");
+    if (hintEl) {
+      hintEl.textContent = depositInfo.defaultRequired
+        ? `Course default: Yes (${depositInfo.deadline})`
+        : "Course default: No";
+    }
+
+    const englishStatus = document.getElementById("englishStatus").value;
+    const englishTestScore = document.getElementById("englishTestScore").value.trim();
+    const offerConditionReq = document.getElementById("offerConditionReq").value.trim() || avgScore;
     const bachTranscript = document.getElementById("bachTranscript").value;
     const bachCert = document.getElementById("bachCert").value;
 
-    let text = "";
+    const isEngMet = englishStatus === "Met";
+    const reqIelts = courseObj && courseObj.ielts
+      ? (courseObj.ielts.includes("IELTS") ? courseObj.ielts : `IELTS ${courseObj.ielts}`)
+      : "IELTS 6.0 (5.5)";
+
     let recConditions = [];
-
-    const isOngoing = tierCategory.includes("ongoing");
-
     if (isOngoing) {
-      recConditions.push(`completion of degree with ${avgScore}`);
+      recConditions.push(`Successful completion of your Bachelor degree with ${offerConditionReq}`);
+    } else if (bachTranscript === "Not Provided" || bachCert === "Not Provided") {
+      const missingDocs = (bachTranscript === "Not Provided" && bachCert === "Not Provided")
+        ? "Transcript and Degree award cert"
+        : (bachTranscript === "Not Provided" ? "Transcript" : "Degree award cert");
+      recConditions.push(`OS Verify Quals (${missingDocs})`);
     }
-    if (isDepositRequired) recConditions.push("deposit");
-    recConditions.push(englishReq);
+    if (!isEngMet) {
+      recConditions.push(reqIelts);
+    }
+    if (depositInfo.required) {
+      recConditions.push(depositInfo.label);
+    }
 
-    if (bachTranscript === "Not provided") recConditions.push("submission of Bachelor transcripts");
-    if (bachCert === "Not provided" && !isOngoing) recConditions.push("submission of Bachelor degree certificate");
+    let recLine = "";
+    if (!isOngoing && ukClass === "Below 2.2") {
+      recLine = "Recommend: Unsuccessful - Academic requirement not met - ((SB-UQ)";
+    } else if (!isOngoing && isEngMet && recConditions.length === 0) {
+      recLine = "Recommend: Unconditional Offer – (SB-UQ)";
+    } else {
+      recLine = `Recommend: Conditional Offer based on ${recConditions.join(" + ")} – (SB-UQ)`;
+    }
 
-    let recLine = `Recommend: conditional offer based on ${recConditions.join(", ")}.`;
+    let docLine = "";
+    if (bachTranscript === "Provided" && bachCert === "Provided") {
+      docLine = "Transcript provided. Final degree award certificate is provided.";
+    } else if (bachTranscript === "Provided") {
+      docLine = "Transcript provided. Final degree award certificate is not provided.";
+    } else if (bachCert === "Provided") {
+      docLine = "Final degree award certificate provided. Transcript is not provided.";
+    } else {
+      docLine = "Transcripts and degree award certificate are missing.";
+    }
+
+    let noteParts = [];
+
+    if (isEngMet) {
+      noteParts.push(
+        englishTestScore
+          ? `English - Holds ${englishTestScore} which meets course and UKVI requirements.`
+          : "English - Meets course and UKVI requirements."
+      );
+    } else {
+      noteParts.push(
+        englishTestScore
+          ? `English - Requires ${reqIelts} to satisfy course and UKVI requirements. Provided test details: ${englishTestScore}.`
+          : `English - Requires ${reqIelts} to satisfy course and UKVI requirements.`
+      );
+    }
+
+    let acadBlock = "";
+    let scaleBlock = "";
 
     if (tierCategory === "t1_complete") {
-      text = `Attended ${uni}, China (${startDate} to ${endDate}) which is a recognised prestigious/regular HEI (ENIC) and is listed on the QS tier 1 ranking spreadsheet. It is therefore considered a tier 1 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-      `Awarded a Bachelor degree in ${degreeSubject} (${endMonthYear}). Uploaded transcript displays/shows an overall average score of ${avgScore} (manual calculation). For this institution:\n` +
-      `75% is considered comparable to a UK 2.1 standard\n72.5% to a UK 2.2 standard with 55%\n70% to a UK 2.2 standard.\n\n` +
-      `Therefore this Bachelor degree can be considered as comparable to a UK ${ukClass} standard.\n\n${recLine}`;
+      acadBlock =
+        `Attended ${uni}, China (${startDate} to ${endDate}) which is a recognised prestigious/regular HEI (ENIC) and ${tier1Clause}. It is therefore considered a tier 1 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Awarded a Bachelor degree in ${degreeSubject} (${endMonthYear}). Uploaded transcript displays an overall average score of ${avgScore} (manual calculation).\n${docLine}`;
+      scaleBlock =
+        "For this institution:\n" +
+        "75% is considered comparable to a UK 2.1 standard\n" +
+        "70% to a UK 2.2 standard.";
     } else if (tierCategory === "t2_complete") {
-      text = `Attended ${uni}, China (${startDate} to ${endDate}) which is a recognised regular HEI (ENIC) and on the MoE list of regular universities. It is therefore considered a tier 2 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-      `Awarded a Bachelor degree in ${degreeSubject} in ${endMonthYear}. Uploaded transcript displays/shows an overall average score of ${avgScore} (manual calculation). For this institution:\n` +
-      `80% is considered comparable to a UK 2.1 standard\n77.5% to a UK 2.2 standard with 55%\n75% to a UK 2.2 standard.\n\n` +
-      `This Bachelor degree can be considered comparable to a UK ${ukClass} standard.\n\n${recLine}`;
+      acadBlock =
+        `Attended ${uni}, China (${startDate} to ${endDate}) which is a recognised regular HEI (ENIC) and on the MoE list of regular universities. It is therefore considered a tier 2 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Awarded a Bachelor degree in ${degreeSubject} in ${endMonthYear}. Uploaded transcript displays an overall average score of ${avgScore} (manual calculation).\n${docLine}`;
+      scaleBlock =
+        "For this institution:\n" +
+        "80% is considered comparable to a UK 2.1 standard\n" +
+        "75% to a UK 2.2 standard.";
+    } else if (tierCategory === "t2_aff_t1_complete") {
+      acadBlock =
+        `Attended ${uni}, China (${startDate} to ${endDate}) which is a recognised affiliated / independent college (ENIC) and on the list of MoE independent colleges. It is affiliated to ${parentUni}, which is recognised prestigious/regular HEI (ENIC) and is listed on the QS tier 1 ranking spreadsheet. It is therefore considered a tier 2 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Awarded a Bachelor degree in ${degreeSubject} in ${endMonthYear}. Uploaded transcript displays an overall average score of ${avgScore} (manual calculation).\n${docLine}`;
+      scaleBlock =
+        "For this institution:\n" +
+        "80% is considered comparable to a UK 2.1 standard\n" +
+        "75% to a UK 2.2 standard.";
+    } else if (tierCategory === "t3_aff_t2_complete") {
+      acadBlock =
+        `Attended ${uni}, China (${startDate} to ${endDate}) which is a recognised affiliated / independent college (ENIC) and on the list of MoE independent colleges. It is affiliated to ${parentUni}, which is recognised regular HEI (ENIC) and on the MoE list of regular universities. It is therefore considered a tier 3 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Awarded a Bachelor degree in ${degreeSubject} in ${endMonthYear}. Uploaded transcript displays an overall average score of ${avgScore} (manual calculation).\n${docLine}`;
+      scaleBlock =
+        "For this institution:\n" +
+        "85% is considered comparable to a UK 2.1 standard\n" +
+        "80% to a UK 2.2 standard.";
     } else if (tierCategory === "t1_ongoing") {
-      text = `Attending ${uni}, China (${startDate} to ${endDate}) which is a recognised prestigious/regular HEI (ENIC) and is listed on the QS tier 1 ranking spreadsheet. It is therefore considered a tier 1 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-      `Due to complete a Bachelor degree in ${degreeSubject} (${endMonthYear}). Uploaded transcript displays/shows an average score to date of ${avgScore} (manual calculation). For this institution:\n` +
-      `75% is considered comparable to a UK 2.1 standard\n72.5% to a UK 2.2 standard with 55%\n70% to a UK 2.2 standard.\n\n` +
-      `Therefore, this Bachelor degree can be considered currently comparable to a UK ${ukClass} standard.\n\n${recLine}`;
+      acadBlock =
+        `Attending ${uni}, China (${startDate} to ${endDate}) which is a recognised prestigious/regular HEI (ENIC) and ${tier1Clause}. It is therefore considered a tier 1 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Due to complete a Bachelor degree in ${degreeSubject} (${endMonthYear}).\n${docLine}`;
+      scaleBlock =
+        "For this institution:\n" +
+        "75% is considered comparable to a UK 2.1 standard\n" +
+        "70% to a UK 2.2 standard.";
     } else if (tierCategory === "t2_ongoing") {
-      text = `Attending ${uni}, China (${startDate} to ${endDate}) which is a recognised regular HEI (ENIC) and on the MoE list of regular universities. It is therefore considered a tier 2 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-      `Due to complete a Bachelor degree in ${degreeSubject} (${endMonthYear}). Uploaded transcript displays an average score to date of ${avgScore}.\n\n` +
-      `For this institution:\n80% is considered comparable to a UK 2.1 standard\n77.5% to a UK 2.2 standard with 55%\n75% to a UK 2.2 standard.\n\n` +
-      `This Bachelor degree can be considered currently comparable to a UK ${ukClass} standard.\n\n${recLine}`;
+      acadBlock =
+        `Attending ${uni}, China (${startDate} to ${endDate}) which is a recognised regular HEI (ENIC) and on the MoE list of regular universities. It is therefore considered a tier 2 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Due to complete a Bachelor degree in ${degreeSubject} (${endMonthYear}).\n${docLine}`;
+      scaleBlock =
+        "For this institution:\n" +
+        "80% is considered comparable to a UK 2.1 standard\n" +
+        "75% to a UK 2.2 standard.";
     } else if (tierCategory === "t2_aff_t1_ongoing") {
-      text = `Attending ${uni}, China (${startDate} to ${endDate}) which is a recognised affiliated / independent college (ENIC) and on the list of MoE independent colleges. It is affiliated to ${parentUni}, which is recognised prestigious/regular HEI (ENIC) and is listed on the QS tier 1 ranking spreadsheet. It is therefore considered a tier 2 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-      `Due to complete a Bachelor degree in ${degreeSubject} (${endMonthYear}). Uploaded transcript displays an average score to date of ${avgScore}. For this institution:\n` +
-      `80% is considered comparable to a UK 2.1 standard\n77.5% to a UK 2.2 standard with 55%\n75% to a UK 2.2 standard.\n\n` +
-      `This Bachelor degree can be considered currently comparable to a UK ${ukClass} standard.\n\n${recLine}`;
+      acadBlock =
+        `Attending ${uni}, China (${startDate} to ${endDate}) which is a recognised affiliated / independent college (ENIC) and on the list of MoE independent colleges. It is affiliated to ${parentUni}, which is recognised prestigious/regular HEI (ENIC) and is listed on the QS tier 1 ranking spreadsheet. It is therefore considered a tier 2 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Due to complete a Bachelor degree in ${degreeSubject} (${endMonthYear}).\n${docLine}`;
+      scaleBlock =
+        "For this institution:\n" +
+        "80% is considered comparable to a UK 2.1 standard\n" +
+        "75% to a UK 2.2 standard.";
     } else if (tierCategory === "t3_aff_t2_ongoing") {
-      text = `Attending ${uni}, China (${startDate} to ${endDate}) which is a recognised affiliated / independent college (ENIC) and on the list of MoE independent colleges. It is affiliated to ${parentUni}, which is a recognised regular HEI (ENIC) and on the MoE list of regular universities. It is therefore considered a tier 3 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-      `Due to complete a Bachelor degree in ${degreeSubject} (${endMonthYear}). Uploaded transcript displays an average score to date of ${avgScore}. For this institution:\n` +
-      `85% is considered comparable to a UK 2.1 standard\n82.5% to a UK 2.2 standard with 55%\n80% to a UK 2.2 standard.\n\n` +
-      `This Bachelor degree can be considered comparable to a UK ${ukClass} standard.\n\n${recLine}`;
+      acadBlock =
+        `Attending ${uni}, China (${startDate} to ${endDate}) which is a recognised affiliated / independent college (ENIC) and on the list of MoE independent colleges. It is affiliated to ${parentUni}, which is recognised regular HEI (ENIC) and on the MoE list of regular universities. It is therefore considered a tier 3 HEI (QUB). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Due to complete a Bachelor degree in ${degreeSubject} (${endMonthYear}).\n${docLine}`;
+      scaleBlock =
+        "For this institution:\n" +
+        "85% is considered comparable to a UK 2.1 standard\n" +
+        "80% to a UK 2.2 standard.";
+    }
+
+    noteParts.push(acadBlock);
+    noteParts.push(scaleBlock);
+
+    let closingLines = [];
+    if (!isOngoing) {
+      const ukLine = formatComparableSentence(ukClass);
+      if (ukLine) closingLines.push(ukLine);
+    }
+    if (recLine) {
+      closingLines.push(recLine);
+    }
+    if (closingLines.length > 0) {
+      noteParts.push(closingLines.join("\n\n"));
     }
 
     document.getElementById("recommendationOutput").value = recLine;
-    document.getElementById("noteOutput").value = text;
+    document.getElementById("noteOutput").value = noteParts.join("\n\n");
     saveToLocalStorage();
   }
 
   function saveToLocalStorage() {
     const fields = document.querySelectorAll("#cnForm input, #cnForm select");
     const formData = {};
-    fields.forEach(el => formData[el.id] = el.value);
+    fields.forEach(el => { formData[el.id] = el.value; });
+    formData["recommendationOutput"] = document.getElementById("recommendationOutput").value;
+    formData["noteOutput"] = document.getElementById("noteOutput").value;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
   }
 
   function restoreFromLocalStorage() {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return;
+    if (!saved) return false;
     try {
       const formData = JSON.parse(saved);
       Object.keys(formData).forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = formData[id];
       });
-    } catch (e) {}
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 
   function resetForm() {
     if (confirm("Are you sure you want to clear all form fields?")) {
       document.getElementById("cnForm").reset();
       localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("recommendationOutput").value = "";
+      document.getElementById("noteOutput").value = "";
       generateNotes();
     }
   }
@@ -384,7 +572,7 @@
     const el = document.getElementById(id);
     if (!el || !el.value) return;
     el.select();
-    document.execCommand('copy');
+    document.execCommand("copy");
     alert("Copied to clipboard!");
   }
 
@@ -394,8 +582,10 @@
   });
 
   populateCourseDropdown();
-  restoreFromLocalStorage();
-  generateNotes();
+  const restored = restoreFromLocalStorage();
+  if (!restored) {
+    generateNotes();
+  }
 </script>
 </body>
 </html>
