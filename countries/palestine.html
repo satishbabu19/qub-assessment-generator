@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUB Assessment Notes Generator - Palestine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0c; --bg-raised: #141417; --bg-card: #18181c; --bg-input: #101013;
+    --line: #28282e; --line-soft: #1c1c20; --text: #efece6; --text-dim: #a6a4a0; --text-faint: #68666e;
+    --qub-red: #8f0e20; --qub-red-bright: #b8142c; --qub-gold: #d9a91a; --danger: #c0392b;
+    --radius: 14px; --font-display: 'Fraunces', Georgia, serif; --font-body: 'IBM Plex Sans', sans-serif; --font-mono: 'IBM Plex Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(0, 122, 61, 0.20), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap {
+    width: 100%;
+    max-width: min(1140px, 94vw);
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 44px) clamp(14px, 2.5vw, 28px) clamp(48px, 6vw, 80px);
+  }
+  header { padding: clamp(8px, 1.5vw, 18px) 0 0; }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text-dim); padding: 8px 16px; border-radius: 999px; font-family: var(--font-mono); font-size: clamp(12px, 1.3vw, 13px); transition: .15s ease; }
+  .back-btn:hover { border-color: var(--qub-gold); color: var(--qub-gold); }
+  .brand-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand-row img { height: clamp(28px, 3.6vw, 34px); width: auto; max-width: 100%; filter: brightness(0) invert(1) opacity(0.92); }
+  .brand-row .divider { width: 1px; height: 28px; background: var(--line); }
+  .brand-row .kicker { font-family: var(--font-mono); font-size: clamp(10.5px, 1.15vw, 11.5px); letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 4vw, 44px); line-height: 1.08; margin: 18px 0 10px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+  h1 em { font-style: italic; color: var(--qub-gold); }
+  .subtitle { color: var(--text-dim); font-size: clamp(13.5px, 1.5vw, 15px); line-height: 1.6; max-width: 68ch; margin: 0 0 22px; }
+  .ps-flag-bar { height: 4px; width: 100%; background: linear-gradient(90deg, #ce1126 0% 22%, #000000 22% 48%, #ffffff 48% 74%, #007a3d 74% 100%); border-radius: 2px; margin-bottom: 24px; opacity: .9; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(14px, 2vw, 22px); margin-bottom: 28px; align-items: start; }
+  .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.2vw, 22px); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .card-title { font-family: var(--font-display); font-size: clamp(16.5px, 1.9vw, 18.5px); font-weight: 500; color: var(--qub-gold); border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; margin: 0 0 2px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .form-group label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-dim); }
+  .form-group input, .form-group select { width: 100%; min-width: 0; max-width: 100%; background: var(--bg-input); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--text); font-family: var(--font-body); font-size: clamp(13px, 1.35vw, 14px); outline: none; transition: border-color .15s; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--qub-red-bright); }
+  .field-hint { font-family: var(--font-mono); font-size: 10.5px; color: var(--qub-gold); min-height: 14px; overflow-wrap: anywhere; }
+  .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
+  .output-section { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(14px, 2vw, 20px); align-items: stretch; }
+  .output-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2vw, 20px); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .output-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .output-header h3 { font-family: var(--font-display); margin: 0; font-size: clamp(16px, 1.8vw, 17.5px); color: var(--text); }
+  textarea.output-box { width: 100%; min-width: 0; min-height: 220px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--qub-gold); font-family: var(--font-mono); font-size: clamp(12px, 1.25vw, 13px); line-height: 1.6; padding: 14px; resize: none; overflow-y: hidden; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rec-box { min-height: 68px; color: #4cd964; }
+  .btn-group { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .btn { background: var(--bg-card); border: 1px solid var(--line); color: var(--text); padding: 8px 16px; border-radius: 8px; font-size: 12.5px; font-family: var(--font-mono); transition: .15s ease; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn:hover { border-color: var(--qub-gold); color: var(--qub-gold); }
+  .btn.primary { background: var(--qub-red); border-color: var(--qub-red-bright); color: #fff; }
+  .btn.primary:hover { background: var(--qub-red-bright); }
+  .btn.danger { border-color: var(--danger); color: #e74c3c; }
+  .btn.danger:hover { background: var(--danger); color: #fff; }
+  footer { border-top: 1px solid var(--line-soft); padding-top: 22px; margin-top: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .footer-sub { font-size: 12px; color: var(--text-faint); }
+  .footer-credit { font-family: var(--font-display); font-size: clamp(20px, 2.5vw, 24px); font-weight: 500; color: var(--qub-gold); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="nav-row"><a href="../" class="back-btn">&larr; Back to Homepage</a></div>
+    <div class="brand-row">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Queen%E2%80%99s_Red_Log.svg" alt="Queen's University Belfast">
+      <div class="divider"></div>
+      <span class="kicker">Admissions &middot; Palestine Assessment</span>
+    </div>
+    <h1>Palestine Assessment <em>Note Generator</em></h1>
+    <p class="subtitle">Evaluation tool for Palestinian Higher Education Institutions with completed &amp; ongoing degree pathways, ENIC grading scales, and QUB course rules.</p>
+    <div class="ps-flag-bar"></div>
+  </header>
+
+  <form id="psForm" onsubmit="return false;">
+    <div class="form-grid">
+      <div class="card">
+        <div class="card-title">Academic Background</div>
+
+        <div class="form-group">
+          <label for="scenario">Assessment Pathway</label>
+          <select id="scenario" onchange="handleScenarioChange()">
+            <option value="completed">Palestine - Degree Completed</option>
+            <option value="ongoing">Palestine - Degree In Progress (Ongoing)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="university">University Name</label>
+          <input type="text" id="university" placeholder="e.g. Al-Azhar University - Gaza / Al-Aqsa University">
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="startDate">Start Date (MM/YYYY)</label>
+            <input type="month" id="startDate">
+          </div>
+          <div class="form-group">
+            <label for="endDate">End / Completion Date (MM/YYYY)</label>
+            <input type="month" id="endDate">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="degreeTitle">Degree Title</label>
+            <input type="text" id="degreeTitle" value="Bachelor degree" placeholder="e.g. Bachelor of Engineering / Bachelor degree">
+          </div>
+          <div class="form-group">
+            <label for="degreeSubject">Degree Subject</label>
+            <input type="text" id="degreeSubject" placeholder="e.g. Computer Systems Engineering">
+          </div>
+        </div>
+
+        <div id="completedGradeGroup" class="row-2">
+          <div class="form-group">
+            <label for="gradeLabel">Awarded Grade / Classification</label>
+            <select id="gradeLabel" onchange="generateNotes()">
+              <option value="Excellent">Excellent (90%+)</option>
+              <option value="Very Good">Very Good (80%+)</option>
+              <option value="Good">Good (75%+)</option>
+              <option value="Pass">Pass / Below 75%</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="percentageScore">Score (%)</label>
+            <input type="text" id="percentageScore" placeholder="e.g. 90.02%">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="ukClass">UK Equivalent Result</label>
+            <select id="ukClass" onchange="generateNotes()">
+              <option value="First">UK First Class</option>
+              <option value="2.1">UK 2.1</option>
+              <option value="2.2">UK 2.2</option>
+              <option value="Below 2.2">Below UK 2.2</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="isCognate">Cognate Subject</label>
+            <select id="isCognate" onchange="generateNotes()">
+              <option value="Yes">Yes - Subject is a cognate</option>
+              <option value="No">No - Omit cognate line</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ongoingReqGroup" class="form-group" style="display:none;">
+          <label for="offerConditionReq">Completion Requirement (Ongoing)</label>
+          <input type="text" id="offerConditionReq" value="75% or better" placeholder="e.g. 75% or better / 80% or better">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Course, English &amp; Documents</div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="course">QUB Course</label>
+            <select id="course" onchange="handleCourseChange()"></select>
+          </div>
+          <div class="form-group">
+            <label for="deposit">Deposit Required</label>
+            <select id="deposit" onchange="generateNotes()">
+              <option value="Auto" selected>Auto (from Course)</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+            <span class="field-hint" id="depositCourseHint"></span>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label for="englishStatus">English Status</label>
+            <select id="englishStatus" onchange="handleEnglishChange()">
+              <option value="Met">Met</option>
+              <option value="Not Met">Not Met</option>
+            </select>
+          </div>
+          <div class="form-group" id="englishScoreGroup">
+            <label for="englishTestScore">English Test Score &amp; Date</label>
+            <input type="text" id="englishTestScore" placeholder="e.g. Duolingo DET 120 (105) dated 10/2026">
+          </div>
+        </div>
+
+        <div id="baQuantGroup" style="display:none; flex-direction:column; gap:10px;">
+          <div class="form-group">
+            <label for="quantModulesStatus">Quantitative Modules (Business Analytics)</label>
+            <select id="quantModulesStatus" onchange="handleQuantStatusChange()">
+              <option value="Completed">Completed</option>
+              <option value="Not completed">Not completed</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </div>
+          <div id="quantCustomGroup" class="form-group" style="display:none;">
+            <label for="quantCustomText">Quantitative Modules (Custom Short Answer)</label>
+            <input type="text" id="quantCustomText" placeholder="e.g. Statistics and Quantitative Methods covered">
+          </div>
+        </div>
+
+        <div id="mbaRulesGroup" style="display:none; flex-direction:column; gap:12px;">
+          <div class="row-2">
+            <div class="form-group">
+              <label for="mbaCv">CV (MBA)</label>
+              <select id="mbaCv" onchange="generateNotes()">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mbaPs">PS - Personal Statement (MBA)</label>
+              <select id="mbaPs" onchange="generateNotes()">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label for="mbaWorkExp">3 Years Work Experience (MBA)</label>
+              <select id="mbaWorkExp" onchange="handleWorkExpChange()">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="Custom">Custom</option>
+              </select>
+            </div>
+            <div id="workExpCustomGroup" class="form-group" style="display:none;">
+              <label for="workExpCustomText">Work Experience (Custom Short Answer)</label>
+              <input type="text" id="workExpCustomText" placeholder="e.g. 3+ years management experience">
+            </div>
+          </div>
+        </div>
+
+        <div id="docsCheckSection">
+          <div class="card-title" style="margin-top:8px;">Documents Check (Completed)</div>
+          <div class="row-2" style="margin-top:12px;">
+            <div class="form-group">
+              <label for="bachTranscript">Transcript</label>
+              <select id="bachTranscript" onchange="generateNotes()">
+                <option value="Provided">Provided</option>
+                <option value="Not provided">Not provided</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="bachCert">Graduation Certificate</label>
+              <select id="bachCert" onchange="generateNotes()">
+                <option value="Provided">Provided</option>
+                <option value="Not provided">Not provided</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-top:auto; padding-top:10px;">
+          <button type="button" class="btn danger" onclick="resetForm()">Clear Form</button>
+          <button type="button" class="btn primary" onclick="generateNotes()">Generate Notes</button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="output-section">
+    <div class="output-card">
+      <div class="output-header">
+        <h3>Recommendation / Offer Conditions</h3>
+        <button type="button" class="btn" onclick="copyToClipboard('recommendationOutput')">Copy Recommendation</button>
+      </div>
+      <textarea id="recommendationOutput" class="output-box rec-box" readonly></textarea>
+    </div>
+
+    <div class="output-card">
+      <div class="output-header">
+        <h3>Generated Assessment Note</h3>
+        <button type="button" class="btn" onclick="copyToClipboard('noteOutput')">Copy Note</button>
+      </div>
+      <textarea id="noteOutput" class="output-box" readonly></textarea>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-sub">QUB Assessment Notes Generator &middot; Palestine Module</span>
+    <h2 class="footer-credit">Made by Satish 🇵🇸</h2>
+  </footer>
+</div>
+
+<script>
+  const STORAGE_KEY = "qub_palestine_form_data";
+
+  const COURSES = [
+    { school:"qbs", track:"intl", name:"Business Analytics MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:true, requiresMba:false },
+    { school:"qbs", track:"gift", name:"Business Analytics MSC [GIFT City]", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:true, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Master of Business Administration MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:true },
+    { school:"qbs", track:"intl", name:"Master of Business Administration (with Internship) MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:true },
+    { school:"happ", track:"intl", name:"Anthropology MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Conflict Transformation and Social Justice MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Geopolitics MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"History MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"International Political Economy MSC", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"International Public Policy MSC", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"International Relations MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Philosophy MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Politics MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Public History MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Violence, Terrorism and Security MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"Criminology and Criminal Justice LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"Intellectual Property Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"International Commercial and Business Law LLM", ao:"Elaine", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"International Human Rights Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"Law and Technology LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"nbe", track:"intl", name:"Construction and Project Management with Industrial Internship MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"nbe", track:"intl", name:"Construction and Project Management MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"nbe", track:"gift", name:"Construction and Project Management MSC [GIFT City]", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Accounting, Finance and Analytics MSC", ao:"Elaine", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Actuarial Science MSC", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"AI in Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Digital Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Digital Marketing and Analytics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Finance and Trading MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Finance MSCFIN", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Financial Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Financial Risk Management MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Human Resource Management MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"International Business MSC", ao:"Gráinne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Management MSC", ao:"Fiona", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Marketing MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Supply Chain and Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Technology Management MSC", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"People Analytics MSC", ao:"Grainne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"gift", name:"Finance MSCFIN [GIFT City]", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"gift", name:"Financial Analytics MSC [GIFT City]", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"gift", name:"AI in Business MSC [GIFT City]", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"eeecs", track:"intl", name:"Artificial Intelligence MSC", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"eeecs", track:"gift", name:"Artificial Intelligence MSC [GIFT City]", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"eeecs", track:"intl", name:"Data Science and Artificial Intelligence (AI)", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"pharmacy", track:"intl", name:"Industrial Pharmaceutics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false }
+  ];
+
+  function populateCourseDropdown() {
+    const courseSelect = document.getElementById("course");
+    if (!courseSelect || !Array.isArray(COURSES)) return;
+    courseSelect.innerHTML = COURSES.map(c => {
+      const safeName = String(c.name).replace(/"/g, "&quot;");
+      return `<option value="${safeName}">${c.name}</option>`;
+    }).join("");
+  }
+
+  function getSelectedCourse() {
+    const courseName = document.getElementById("course").value;
+    return COURSES.find(c => c.name === courseName) || COURSES[0];
+  }
+
+  function resolveDeposit(courseObj, depositMode) {
+    const defaultRequired = Boolean(courseObj && courseObj.deposit === "Yes");
+    const required = depositMode === "Auto" ? defaultRequired : depositMode === "Yes";
+    const deadline = (courseObj && courseObj.deadline && courseObj.deadline.trim()) || "31st January 2027";
+    return {
+      required,
+      defaultRequired,
+      deadline,
+      label: required ? `Deposit (£1000 by ${deadline})` : ""
+    };
+  }
+
+  function formatDateMMYYYY(monthStr, fallback) {
+    if (!monthStr) return fallback;
+    const parts = monthStr.split("-");
+    return `${parts[1]}/${parts[0]}`;
+  }
+
+  function autoFitTextarea(el) {
+    if (!el) return;
+    el.style.height = "auto";
+    const minH = el.classList.contains("rec-box") ? 68 : 180;
+    el.style.height = Math.max(minH, el.scrollHeight + 4) + "px";
+  }
+
+  function autoFitAllTextareas() {
+    document.querySelectorAll("textarea.output-box").forEach(autoFitTextarea);
+  }
+
+  function handleScenarioChange() {
+    const isOngoing = document.getElementById("scenario").value === "ongoing";
+    document.getElementById("completedGradeGroup").style.display = isOngoing ? "none" : "grid";
+    document.getElementById("ongoingReqGroup").style.display = isOngoing ? "flex" : "none";
+    document.getElementById("docsCheckSection").style.display = isOngoing ? "none" : "block";
+    generateNotes();
+  }
+
+  function handleEnglishChange() {
+    const isMet = document.getElementById("englishStatus").value === "Met";
+    document.getElementById("englishScoreGroup").style.display = isMet ? "flex" : "none";
+    generateNotes();
+  }
+
+  function handleQuantStatusChange() {
+    const status = document.getElementById("quantModulesStatus").value;
+    document.getElementById("quantCustomGroup").style.display = status === "Custom" ? "flex" : "none";
+    generateNotes();
+  }
+
+  function handleWorkExpChange() {
+    const expVal = document.getElementById("mbaWorkExp").value;
+    document.getElementById("workExpCustomGroup").style.display = expVal === "Custom" ? "flex" : "none";
+    generateNotes();
+  }
+
+  function handleCourseChange() {
+    const courseObj = getSelectedCourse();
+    document.getElementById("baQuantGroup").style.display = courseObj && courseObj.requiresQuant ? "flex" : "none";
+    document.getElementById("mbaRulesGroup").style.display = courseObj && courseObj.requiresMba ? "flex" : "none";
+    handleQuantStatusChange();
+    handleWorkExpChange();
+    generateNotes();
+  }
+
+  function generateNotes() {
+    const scenario = document.getElementById("scenario").value;
+    const isOngoing = scenario === "ongoing";
+    const uniName = document.getElementById("university").value.trim() || (isOngoing ? "Al-Aqsa University" : "Al-Azhar University - Gaza");
+    const startDate = formatDateMMYYYY(document.getElementById("startDate").value, isOngoing ? "09/2021" : "09/2019");
+    const endDate = formatDateMMYYYY(document.getElementById("endDate").value, isOngoing ? "01/2027" : "11/2024");
+    const degreeTitle = document.getElementById("degreeTitle").value.trim() || "Bachelor degree";
+    const degreeSubject = document.getElementById("degreeSubject").value.trim() || (isOngoing ? "Applied Information Technology" : "Computer Systems Engineering");
+    const gradeLabel = document.getElementById("gradeLabel").value;
+    const percentageScore = document.getElementById("percentageScore").value.trim() || "90.02%";
+    const ukClass = document.getElementById("ukClass").value;
+    const isCognate = document.getElementById("isCognate").value === "Yes";
+
+    const courseObj = getSelectedCourse();
+    const depositMode = document.getElementById("deposit").value;
+    const depositInfo = resolveDeposit(courseObj, depositMode);
+
+    const hintEl = document.getElementById("depositCourseHint");
+    if (hintEl) {
+      hintEl.textContent = depositInfo.defaultRequired
+        ? `Course default: Yes (${depositInfo.deadline})`
+        : "Course default: No";
+    }
+
+    document.getElementById("baQuantGroup").style.display = courseObj && courseObj.requiresQuant ? "flex" : "none";
+    document.getElementById("mbaRulesGroup").style.display = courseObj && courseObj.requiresMba ? "flex" : "none";
+
+    const englishStatus = document.getElementById("englishStatus").value;
+    const englishTestScore = document.getElementById("englishTestScore").value.trim() || "Duolingo DET 120 (105) dated 10/2026";
+    const isEngMet = englishStatus === "Met";
+    const ieltsShort = courseObj && courseObj.ielts ? courseObj.ielts : "6.0 (5.5)";
+
+    const quantStatus = document.getElementById("quantModulesStatus").value;
+    const quantCustomText = document.getElementById("quantCustomText").value.trim() || "[Custom Quantitative Modules Details]";
+    const quantValue = quantStatus === "Custom" ? quantCustomText : quantStatus;
+    const isQuantMet = !courseObj.requiresQuant || quantStatus === "Completed" || (quantStatus === "Custom" && quantCustomText.length > 0);
+
+    const mbaCv = document.getElementById("mbaCv").value;
+    const mbaPs = document.getElementById("mbaPs").value;
+    const mbaWorkExp = document.getElementById("mbaWorkExp").value;
+    const workExpCustomText = document.getElementById("workExpCustomText").value.trim() || "[Custom Work Experience Details]";
+    const workExpValue = mbaWorkExp === "Custom" ? workExpCustomText : mbaWorkExp;
+
+    const isCvMet = !courseObj.requiresMba || mbaCv === "Yes";
+    const isPsMet = !courseObj.requiresMba || mbaPs === "Yes";
+    const isExpMet = !courseObj.requiresMba || mbaWorkExp === "Yes" || (mbaWorkExp === "Custom" && workExpCustomText.length > 0);
+
+    const offerConditionReq = document.getElementById("offerConditionReq").value.trim() || "75% or better";
+    const bachTranscript = document.getElementById("bachTranscript").value;
+    const bachCert = document.getElementById("bachCert").value;
+
+    let recConditions = [];
+    if (!isEngMet) {
+      recConditions.push(`IELTS ${ieltsShort}`);
+    }
+    if (isOngoing) {
+      recConditions.push(`Successful Completion of Bachelor degree with ${offerConditionReq}`);
+    }
+    if (courseObj.requiresQuant && quantStatus === "Not completed") {
+      recConditions.push("Quantitative Modules");
+    }
+    if (courseObj.requiresMba) {
+      if (!isCvMet) recConditions.push("CV");
+      if (!isPsMet) recConditions.push("Personal Statement");
+      if (mbaWorkExp === "No") recConditions.push("3 years Work experience");
+    }
+    if (!isOngoing && (bachTranscript === "Not provided" || bachCert === "Not provided")) {
+      const missingDocs = (bachTranscript === "Not provided" && bachCert === "Not provided")
+        ? "Transcript and Graduation cert"
+        : (bachTranscript === "Not provided" ? "Transcript" : "Graduation cert");
+      recConditions.push(`OS Verify Quals (${missingDocs})`);
+    }
+    if (depositInfo.required) recConditions.push(depositInfo.label);
+
+    let recLine = "";
+    if (!isOngoing && ukClass === "Below 2.2") {
+      recLine = "Recommend: Unsuccessful - Academic requirement not met - (SB-UQ)";
+    } else if (!isOngoing && isEngMet && isQuantMet && isCvMet && isPsMet && isExpMet && recConditions.length === 0) {
+      recLine = "Recommend: Unconditional Offer - (SB-UQ)";
+    } else {
+      recLine = `Recommend: Conditional Offer based on ${recConditions.join(" + ")} - (SB-UQ)`;
+    }
+
+    let engLine = "";
+    if (isEngMet) {
+      engLine = `English – Holds ${englishTestScore} which meets course and UKVI requirements`;
+    } else {
+      engLine = `English – Requires IELTS Academic ${ieltsShort} to satisfy course and UKVI requirements.`;
+    }
+
+    let docLine = "";
+    if (bachTranscript === "Provided" && bachCert === "Provided") {
+      docLine = "Transcript and Graduation certificates are provided.";
+    } else if (bachTranscript === "Provided") {
+      docLine = "Transcript is provided. Graduation certificate is not provided.";
+    } else if (bachCert === "Provided") {
+      docLine = "Graduation certificate is provided. Transcript is not provided.";
+    } else {
+      docLine = "Transcript and Graduation certificates are not provided.";
+    }
+
+    const gradingScale =
+      `For this institution:\n` +
+      `Bachelor degree with 90% (Excellent) is considered comparable to a UK First Class\n` +
+      `Bachelor degree with 80% (Very Good) is considered comparable to a UK 2.1\n` +
+      `Bachelor degree with 75% (Good) is considered comparable to a UK 2.2`;
+
+    let noteParts = [engLine];
+
+    if (!isOngoing) {
+      noteParts.push(
+        `Attended ${uniName}, Palestine (${startDate} to ${endDate}) which is a recognized traditional university (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Awarded a ${degreeTitle} in ${degreeSubject} with ${gradeLabel} (${endDate}). Uploaded transcript displays a score of ${percentageScore}. ${docLine}\n\n` +
+        gradingScale
+      );
+    } else {
+      noteParts.push(
+        `Attending ${uniName}, Palestine (${startDate} to ${endDate}) which is a recognized traditional university (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Due to complete a ${degreeTitle} in ${degreeSubject} (${endDate}).\n\n` +
+        gradingScale
+      );
+    }
+
+    let closingLines = [];
+    if (!isOngoing) {
+      const compText = ukClass === "Below 2.2" ? "below UK 2.2" : `a UK ${ukClass}`;
+      closingLines.push(`This Bachelor degree is considered comparable to ${compText}`);
+    }
+
+    if (isCognate) {
+      closingLines.push(`${degreeSubject} is a cognate`);
+    }
+
+    if (courseObj.requiresQuant) {
+      closingLines.push(`Quantitative Modules: ${quantValue}`);
+    }
+    if (courseObj.requiresMba) {
+      closingLines.push(
+        `CV: ${mbaCv}\n` +
+        `PS: ${mbaPs}\n` +
+        `3 years Work experience: ${workExpValue}`
+      );
+    }
+
+    closingLines.push(recLine);
+    noteParts.push(closingLines.join("\n\n"));
+
+    document.getElementById("recommendationOutput").value = recLine;
+    document.getElementById("noteOutput").value = noteParts.join("\n\n");
+    autoFitAllTextareas();
+    saveToLocalStorage();
+  }
+
+  function saveToLocalStorage() {
+    const fields = document.querySelectorAll("#psForm input, #psForm select");
+    const formData = {};
+    fields.forEach(el => { formData[el.id] = el.value; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+  }
+
+  function restoreFromLocalStorage() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    try {
+      const formData = JSON.parse(saved);
+      Object.keys(formData).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = formData[id];
+      });
+      const courseEl = document.getElementById("course");
+      if (courseEl && !COURSES.some(c => c.name === courseEl.value)) {
+        courseEl.value = COURSES[0].name;
+      }
+    } catch (e) {}
+  }
+
+  function resetForm() {
+    if (confirm("Clear form?")) {
+      document.getElementById("psForm").reset();
+      localStorage.removeItem(STORAGE_KEY);
+      populateCourseDropdown();
+      handleScenarioChange();
+      handleEnglishChange();
+      handleCourseChange();
+    }
+  }
+
+  function copyToClipboard(id) {
+    const el = document.getElementById(id);
+    if (!el || !el.value) return;
+    el.select();
+    document.execCommand("copy");
+    alert("Copied!");
+  }
+
+  document.querySelectorAll("#psForm input, #psForm select").forEach(el => {
+    el.addEventListener("input", generateNotes);
+    el.addEventListener("change", generateNotes);
+  });
+
+  window.addEventListener("resize", autoFitAllTextareas);
+
+  populateCourseDropdown();
+  restoreFromLocalStorage();
+  handleScenarioChange();
+  handleEnglishChange();
+  handleCourseChange();
+</script>
+</body>
+</html>
