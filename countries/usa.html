@@ -168,7 +168,6 @@
           </div>
         </div>
 
-        <!-- Business Analytics Quantitative Modules Rule -->
         <div id="baQuantGroup" style="display:none; flex-direction:column; gap:10px;">
           <div class="form-group">
             <label for="quantModulesStatus">Quantitative Modules (Business Analytics)</label>
@@ -184,7 +183,6 @@
           </div>
         </div>
 
-        <!-- MBA Course Rules: CV, PS, 3 years Work experience -->
         <div id="mbaRulesGroup" style="display:none; flex-direction:column; gap:12px;">
           <div class="row-2">
             <div class="form-group">
@@ -273,59 +271,53 @@
   const STORAGE_KEY = "qub_usa_form_data";
 
   const COURSES = [
-    // ---- HAPP ----//
-    { school:"happ", track:"intl", name:"Anthropology MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"Conflict Transformation and Social Justice MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"Geopolitics MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"History MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"International Political Economy MSC", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"International Public Policy MSC", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"International Relations MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"Philosophy MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"Politics MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"Public History MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"happ", track:"intl", name:"Violence, Terrorism and Security MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    // ---- Law ----
-    { school:"law", track:"intl", name:"Criminology and Criminal Justice LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"law", track:"intl", name:"Intellectual Property Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"law", track:"intl", name:"International Commercial and Business Law LLM", ao:"Elaine", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"law", track:"intl", name:"International Human Rights Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"law", track:"intl", name:"Law and Technology LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    { school:"law", track:"intl", name:"Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"" },
-    // ---- NBE ----
-    { school:"nbe", track:"intl", name:"Construction and Project Management with Industrial Internship MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"nbe", track:"intl", name:"Construction and Project Management MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"nbe", track:"gift", name:"Construction and Project Management MSC [GIFT City]", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
-    // ---- QBS ----
-    { school:"qbs", track:"intl", name:"Accounting, Finance and Analytics MSC", ao:"Elaine", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Actuarial Science MSC", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"AI in Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Business Analytics MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Digital Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Digital Marketing and Analytics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Finance and Trading MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Finance MSCFIN", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Financial Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Financial Risk Management MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Human Resource Management MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"International Business MSC", ao:"Gráinne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Management MSC", ao:"Fiona", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Marketing MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Master of Business Administration (with Internship) MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Master of Business Administration MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Supply Chain and Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"Technology Management MSC", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"intl", name:"People Analytics MSC", ao:"Grainne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"qbs", track:"gift", name:"Business Analytics MSC [GIFT City]", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
-    { school:"qbs", track:"gift", name:"Finance MSCFIN [GIFT City]", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
-    { school:"qbs", track:"gift", name:"Financial Analytics MSC [GIFT City]", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
-    { school:"qbs", track:"gift", name:"AI in Business MSC [GIFT City]", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
-    // ---- EEECS ----
-    { school:"eeecs", track:"intl", name:"Artificial Intelligence MSC", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    { school:"eeecs", track:"gift", name:"Artificial Intelligence MSC [GIFT City]", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September" },
-    { school:"eeecs", track:"intl", name:"Data Science and Artificial Intelligence (AI)", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
-    // ---- PHARMACY ----//
-    { school:"pharmacy", track:"intl", name:"Industrial Pharmaceutics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027" },
+    { school:"qbs", track:"intl", name:"Business Analytics MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:true, requiresMba:false },
+    { school:"qbs", track:"gift", name:"Business Analytics MSC [GIFT City]", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:true, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Master of Business Administration MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:true },
+    { school:"qbs", track:"intl", name:"Master of Business Administration (with Internship) MBA", ao:"Grace", ielts:"6.5 (6.0)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:true },
+    { school:"happ", track:"intl", name:"Anthropology MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Conflict Transformation and Social Justice MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Geopolitics MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"History MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"International Political Economy MSC", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"International Public Policy MSC", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"International Relations MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Philosophy MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Politics MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Public History MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"happ", track:"intl", name:"Violence, Terrorism and Security MA", ao:"Danielle", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"Criminology and Criminal Justice LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"Intellectual Property Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"International Commercial and Business Law LLM", ao:"Elaine", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"International Human Rights Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"Law and Technology LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"law", track:"intl", name:"Law LLM", ao:"Joe", ielts:"6.0 (5.5)", deposit:"No", deadline:"", requiresQuant:false, requiresMba:false },
+    { school:"nbe", track:"intl", name:"Construction and Project Management with Industrial Internship MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"nbe", track:"intl", name:"Construction and Project Management MSC", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"nbe", track:"gift", name:"Construction and Project Management MSC [GIFT City]", ao:"Hannah", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Accounting, Finance and Analytics MSC", ao:"Elaine", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Actuarial Science MSC", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"AI in Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Digital Business MSC", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Digital Marketing and Analytics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Finance and Trading MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Finance MSCFIN", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Financial Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Financial Risk Management MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Human Resource Management MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"International Business MSC", ao:"Gráinne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Management MSC", ao:"Fiona", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Marketing MSC", ao:"Bernie, Radhika, Julie", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Supply Chain and Analytics MSC", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"Technology Management MSC", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"intl", name:"People Analytics MSC", ao:"Grainne", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"gift", name:"Finance MSCFIN [GIFT City]", ao:"Siobán", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"gift", name:"Financial Analytics MSC [GIFT City]", ao:"David", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"qbs", track:"gift", name:"AI in Business MSC [GIFT City]", ao:"Michael", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"eeecs", track:"intl", name:"Artificial Intelligence MSC", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"eeecs", track:"gift", name:"Artificial Intelligence MSC [GIFT City]", ao:"Joe", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"30th September", requiresQuant:false, requiresMba:false },
+    { school:"eeecs", track:"intl", name:"Data Science and Artificial Intelligence (AI)", ao:"Radhika", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false },
+    { school:"pharmacy", track:"intl", name:"Industrial Pharmaceutics MSC", ao:"Grace", ielts:"6.0 (5.5)", deposit:"Yes", deadline:"31st January 2027", requiresQuant:false, requiresMba:false }
   ];
 
   function populateCourseDropdown() {
@@ -352,15 +344,15 @@
 
   function formatDateMMYYYY(monthStr) {
     if (!monthStr) return "09/2021";
-    const parts = monthStr.split('-');
+    const parts = monthStr.split("-");
     return `${parts[1]}/${parts[0]}`;
   }
 
   function getMonthYearText(monthStr) {
     if (!monthStr) return "May 2025";
-    const [year, month] = monthStr.split('-');
-    const dateObj = new Date(year, parseInt(month) - 1);
-    return `${dateObj.toLocaleString('en-US', { month: 'long' })} ${year}`;
+    const [year, month] = monthStr.split("-");
+    const dateObj = new Date(year, parseInt(month, 10) - 1);
+    return `${dateObj.toLocaleString("en-US", { month: "long" })} ${year}`;
   }
 
   function formatUkComparableLine(ukClass, isOngoing) {
@@ -544,37 +536,31 @@ ${docLine}
       );
     }
 
-    let closingLines = [formatUkComparableLine(ukClass, isOngoing)];
+let closingLines = [formatUkComparableLine(ukClass, isOngoing)];
 
     if (courseObj.requiresQuant) {
       closingLines.push(`Quantitative Modules: ${quantValue}`);
     }
     if (courseObj.requiresMba) {
       closingLines.push(
-        `CV: ${mbaCv}
-` +
-        `PS: ${mbaPs}
-` +
+        `CV: ${mbaCv}\n` +
+        `PS: ${mbaPs}\n` +
         `3 years Work experience: ${workExpValue}`
       );
     }
 
     closingLines.push(recLine);
-    noteParts.push(closingLines.join("
-
-"));
+    noteParts.push(closingLines.join("\n\n"));
 
     document.getElementById("recommendationOutput").value = recLine;
-    document.getElementById("noteOutput").value = noteParts.join("
-
-");
+    document.getElementById("noteOutput").value = noteParts.join("\n\n");
     saveToLocalStorage();
   }
 
   function saveToLocalStorage() {
     const fields = document.querySelectorAll("#usForm input, #usForm select");
     const formData = {};
-    fields.forEach(el => formData[el.id] = el.value);
+    fields.forEach(el => { formData[el.id] = el.value; });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
   }
 
@@ -587,6 +573,10 @@ ${docLine}
         const el = document.getElementById(id);
         if (el) el.value = formData[id];
       });
+      const courseEl = document.getElementById("course");
+      if (courseEl && !COURSES.some(c => c.name === courseEl.value)) {
+        courseEl.value = COURSES[0].name;
+      }
     } catch (e) {}
   }
 
@@ -594,6 +584,7 @@ ${docLine}
     if (confirm("Clear form?")) {
       document.getElementById("usForm").reset();
       localStorage.removeItem(STORAGE_KEY);
+      populateCourseDropdown();
       handleEnglishChange();
       handleCourseChange();
     }
@@ -603,7 +594,7 @@ ${docLine}
     const el = document.getElementById(id);
     if (!el || !el.value) return;
     el.select();
-    document.execCommand('copy');
+    document.execCommand("copy");
     alert("Copied!");
   }
 
