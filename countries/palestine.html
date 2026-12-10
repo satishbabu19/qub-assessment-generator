@@ -107,6 +107,16 @@
         </div>
 
         <div class="form-group">
+          <label for="institutionType">Institution Type</label>
+          <select id="institutionType" onchange="generateNotes()">
+            <option value="Traditional University" selected>Traditional University</option>
+            <option value="University Colleges">University Colleges</option>
+            <option value="Community Colleges">Community Colleges</option>
+            <option value="UNRWA Colleges">UNRWA Colleges</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label for="university">University Name</label>
           <input type="text" id="university" placeholder="e.g. Al-Azhar University - Gaza / Al-Aqsa University">
         </div>
@@ -441,6 +451,8 @@
   function generateNotes() {
     const scenario = document.getElementById("scenario").value;
     const isOngoing = scenario === "ongoing";
+    const institutionType = (document.getElementById("institutionType") && document.getElementById("institutionType").value) || "Traditional University";
+    const instTypePhrase = institutionType.toLowerCase();
     const uniName = document.getElementById("university").value.trim() || (isOngoing ? "Al-Aqsa University" : "Al-Azhar University - Gaza");
     const startDate = formatDateMMYYYY(document.getElementById("startDate").value, isOngoing ? "09/2021" : "09/2019");
     const endDate = formatDateMMYYYY(document.getElementById("endDate").value, isOngoing ? "01/2027" : "11/2024");
@@ -549,13 +561,13 @@
 
     if (!isOngoing) {
       noteParts.push(
-        `Attended ${uniName}, Palestine (${startDate} to ${endDate}) which is a recognized traditional university (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Attended ${uniName}, Palestine (${startDate} to ${endDate}) which is a recognized ${instTypePhrase} (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
         `Awarded a ${degreeTitle} in ${degreeSubject} with ${gradeLabel} (${endDate}). Uploaded transcript displays a score of ${percentageScore}. ${docLine}\n\n` +
         gradingScale
       );
     } else {
       noteParts.push(
-        `Attending ${uniName}, Palestine (${startDate} to ${endDate}) which is a recognized traditional university (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Attending ${uniName}, Palestine (${startDate} to ${endDate}) which is a recognized ${instTypePhrase} (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
         `Due to complete a ${degreeTitle} in ${degreeSubject} (${endDate}).\n\n` +
         gradingScale
       );
@@ -648,3 +660,4 @@
 </script>
 </body>
 </html>
+Analyzing
