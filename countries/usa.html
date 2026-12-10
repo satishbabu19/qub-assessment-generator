@@ -14,47 +14,69 @@
     --qub-red: #8f0e20; --qub-red-bright: #b8142c; --qub-gold: #d9a91a; --danger: #c0392b;
     --radius: 14px; --font-display: 'Fraunces', Georgia, serif; --font-body: 'IBM Plex Sans', sans-serif; --font-mono: 'IBM Plex Mono', monospace;
   }
-  * { box-sizing: border-box; } html, body { margin: 0; padding: 0; background: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(10, 49, 97, 0.25), transparent 60%), var(--bg); color: var(--text); font-family: var(--font-body); min-height: 100vh; }
-  a { color: inherit; text-decoration: none; } button { font-family: inherit; cursor: pointer; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
-  header { padding: 52px 0 0; }
-  .nav-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-  .back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text-dim); padding: 8px 16px; border-radius: 999px; font-family: var(--font-mono); font-size: 13px; transition: .15s ease; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(ellipse 900px 500px at 50% -10%, rgba(10, 49, 97, 0.25), transparent 60%), var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap {
+    width: 100%;
+    max-width: min(1140px, 94vw);
+    margin: 0 auto;
+    padding: clamp(20px, 3vw, 44px) clamp(14px, 2.5vw, 28px) clamp(48px, 6vw, 80px);
+  }
+  header { padding: clamp(8px, 1.5vw, 18px) 0 0; }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  .back-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--line); color: var(--text-dim); padding: 8px 16px; border-radius: 999px; font-family: var(--font-mono); font-size: clamp(12px, 1.3vw, 13px); transition: .15s ease; }
   .back-btn:hover { border-color: var(--qub-gold); color: var(--qub-gold); }
-  .brand-row { display: flex; align-items: center; gap: 18px; }
-  .brand-row img { height: 34px; width: auto; filter: brightness(0) invert(1) opacity(0.92); }
+  .brand-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .brand-row img { height: clamp(28px, 3.6vw, 34px); width: auto; max-width: 100%; filter: brightness(0) invert(1) opacity(0.92); }
   .brand-row .divider { width: 1px; height: 28px; background: var(--line); }
-  .brand-row .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
-  h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 5vw, 44px); line-height: 1.08; margin: 20px 0 10px; letter-spacing: -0.01em; }
+  .brand-row .kicker { font-family: var(--font-mono); font-size: clamp(10.5px, 1.15vw, 11.5px); letter-spacing: .14em; text-transform: uppercase; color: var(--text-faint); }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(26px, 4vw, 44px); line-height: 1.08; margin: 18px 0 10px; letter-spacing: -0.01em; overflow-wrap: anywhere; }
   h1 em { font-style: italic; color: var(--qub-gold); }
-  .subtitle { color: var(--text-dim); font-size: 15px; line-height: 1.6; max-width: 58ch; margin: 0 0 28px; }
-  .us-flag-bar { height: 4px; width: 100%; background: linear-gradient(90deg, #b22234 0% 40%, #ffffff 40% 60%, #3c3b6e 60% 100%); border-radius: 2px; margin-bottom: 28px; opacity: .9; }
-  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 32px; }
-  @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
-  .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; gap: 16px; }
-  .card-title { font-family: var(--font-display); font-size: 18px; font-weight: 500; color: var(--qub-gold); border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; margin: 0 0 4px; display: flex; justify-content: space-between; align-items: center; }
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .subtitle { color: var(--text-dim); font-size: clamp(13.5px, 1.5vw, 15px); line-height: 1.6; max-width: 68ch; margin: 0 0 22px; }
+  .us-flag-bar { height: 4px; width: 100%; background: linear-gradient(90deg, #b22234 0% 40%, #ffffff 40% 60%, #3c3b6e 60% 100%); border-radius: 2px; margin-bottom: 24px; opacity: .9; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(14px, 2vw, 22px); margin-bottom: 28px; align-items: start; }
+  .card { background: var(--bg-card); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.2vw, 22px); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .card-title { font-family: var(--font-display); font-size: clamp(16.5px, 1.9vw, 18.5px); font-weight: 500; color: var(--qub-gold); border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; margin: 0 0 2px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .form-group label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--text-dim); }
-  .form-group input, .form-group select { background: var(--bg-input); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--text); font-family: var(--font-body); font-size: 13.5px; outline: none; transition: border-color .15s; }
+  .form-group input, .form-group select { width: 100%; min-width: 0; max-width: 100%; background: var(--bg-input); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; color: var(--text); font-family: var(--font-body); font-size: clamp(13px, 1.35vw, 14px); outline: none; transition: border-color .15s; }
   .form-group input:focus, .form-group select:focus { border-color: var(--qub-red-bright); }
-  .field-hint { font-family: var(--font-mono); font-size: 10.5px; color: var(--qub-gold); min-height: 14px; }
-  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .output-section { margin-top: 10px; display: flex; flex-direction: column; gap: 20px; }
-  .output-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
-  .output-header { display: flex; justify-content: space-between; align-items: center; }
-  .output-header h3 { font-family: var(--font-display); margin: 0; font-size: 17px; color: var(--text); }
-  textarea.output-box { width: 100%; min-height: 220px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--qub-gold); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; padding: 14px; resize: vertical; outline: none; }
-  .rec-box { min-height: auto; color: #4cd964; }
-  .btn-group { display: flex; gap: 10px; justify-content: flex-end; }
-  .btn { background: var(--bg-card); border: 1px solid var(--line); color: var(--text); padding: 8px 16px; border-radius: 8px; font-size: 12.5px; font-family: var(--font-mono); transition: .15s ease; display: inline-flex; align-items: center; gap: 6px; }
+  .field-hint { font-family: var(--font-mono); font-size: 10.5px; color: var(--qub-gold); min-height: 14px; overflow-wrap: anywhere; }
+  .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
+  .output-section { margin-top: 8px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(14px, 2vw, 20px); align-items: stretch; }
+  .output-card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2vw, 20px); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .output-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .output-header h3 { font-family: var(--font-display); margin: 0; font-size: clamp(16px, 1.8vw, 17.5px); color: var(--text); }
+  textarea.output-box { width: 100%; min-width: 0; min-height: 220px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; color: var(--qub-gold); font-family: var(--font-mono); font-size: clamp(12px, 1.25vw, 13px); line-height: 1.6; padding: 14px; resize: none; overflow-y: hidden; outline: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rec-box { min-height: 68px; color: #4cd964; }
+  .btn-group { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .btn { background: var(--bg-card); border: 1px solid var(--line); color: var(--text); padding: 8px 16px; border-radius: 8px; font-size: 12.5px; font-family: var(--font-mono); transition: .15s ease; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .btn:hover { border-color: var(--qub-gold); color: var(--qub-gold); }
   .btn.primary { background: var(--qub-red); border-color: var(--qub-red-bright); color: #fff; }
   .btn.primary:hover { background: var(--qub-red-bright); }
   .btn.danger { border-color: var(--danger); color: #e74c3c; }
   .btn.danger:hover { background: var(--danger); color: #fff; }
-  footer { border-top: 1px solid var(--line-soft); padding-top: 22px; margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+  footer { border-top: 1px solid var(--line-soft); padding-top: 22px; margin-top: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
   .footer-sub { font-size: 12px; color: var(--text-faint); }
-  .footer-credit { font-family: var(--font-display); font-size: 24px; font-weight: 500; color: var(--qub-gold); margin: 0; }
+  .footer-credit { font-family: var(--font-display); font-size: clamp(20px, 2.5vw, 24px); font-weight: 500; color: var(--qub-gold); margin: 0; }
 </style>
 </head>
 <body>
@@ -322,7 +344,11 @@
 
   function populateCourseDropdown() {
     const courseSelect = document.getElementById("course");
-    courseSelect.innerHTML = COURSES.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+    if (!courseSelect || !Array.isArray(COURSES)) return;
+    courseSelect.innerHTML = COURSES.map(c => {
+      const safeName = String(c.name).replace(/"/g, "&quot;");
+      return `<option value="${safeName}">${c.name}</option>`;
+    }).join("");
   }
 
   function getSelectedCourse() {
@@ -362,6 +388,17 @@
     if (ukClass === "2.2") return `${prefix} a UK 2.2 standard.`;
     if (ukClass === "Below 2.2") return `${prefix} below UK 2.2.`;
     return `${prefix} a UK ${ukClass} standard.`;
+  }
+
+  function autoFitTextarea(el) {
+    if (!el) return;
+    el.style.height = "auto";
+    const minH = el.classList.contains("rec-box") ? 68 : 180;
+    el.style.height = Math.max(minH, el.scrollHeight + 4) + "px";
+  }
+
+  function autoFitAllTextareas() {
+    document.querySelectorAll("textarea.output-box").forEach(autoFitTextarea);
   }
 
   function handleEnglishChange() {
@@ -502,41 +539,25 @@
 
     if (!isOngoing) {
       noteParts.push(
-        `Attended ${uniName}, USA (${startDate} to ${endDate}) which is a recognised HEI (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.
-
-` +
-        `Awarded a Bachelor degree in ${degreeSubject} in ${endMonthYear}. Uploaded transcript displays a CGPA of ${cgpa}.
-${docLine}
-
-` +
-        `For this institution:
-` +
-        `a CGPA of 3.5/4.0 is considered comparable to a UK First Class standard
-` +
-        `a CGPA of 3.0/4.0 is considered comparable to a UK 2.1 standard
-` +
+        `Attended ${uniName}, USA (${startDate} to ${endDate}) which is a recognised HEI (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Awarded a Bachelor degree in ${degreeSubject} in ${endMonthYear}. Uploaded transcript displays a CGPA of ${cgpa}.\n${docLine}\n\n` +
+        `For this institution:\n` +
+        `a CGPA of 3.5/4.0 is considered comparable to a UK First Class standard\n` +
+        `a CGPA of 3.0/4.0 is considered comparable to a UK 2.1 standard\n` +
         `a CGPA of 2.6/4.0 to a UK 2.2 standard.`
       );
     } else {
       noteParts.push(
-        `Attending ${uniName}, USA (${startDate} to ${endDate}) which is a recognised HEI (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.
-
-` +
-        `Due to complete a Bachelor degree in ${degreeSubject} in ${endMonthYear}. Uploaded transcript displays a GPA to date of ${cgpa}.
-${docLine}
-
-` +
-        `For this institution:
-` +
-        `a CGPA of 3.5/4.0 is considered comparable to a UK First Class standard
-` +
-        `a CGPA of 3.0/4.0 is considered comparable to a UK 2.1 standard
-` +
+        `Attending ${uniName}, USA (${startDate} to ${endDate}) which is a recognised HEI (ENIC). A Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
+        `Due to complete a Bachelor degree in ${degreeSubject} in ${endMonthYear}. Uploaded transcript displays a GPA to date of ${cgpa}.\n${docLine}\n\n` +
+        `For this institution:\n` +
+        `a CGPA of 3.5/4.0 is considered comparable to a UK First Class standard\n` +
+        `a CGPA of 3.0/4.0 is considered comparable to a UK 2.1 standard\n` +
         `a CGPA of 2.6/4.0 to a UK 2.2 standard.`
       );
     }
 
-let closingLines = [formatUkComparableLine(ukClass, isOngoing)];
+    let closingLines = [formatUkComparableLine(ukClass, isOngoing)];
 
     if (courseObj.requiresQuant) {
       closingLines.push(`Quantitative Modules: ${quantValue}`);
@@ -554,6 +575,7 @@ let closingLines = [formatUkComparableLine(ukClass, isOngoing)];
 
     document.getElementById("recommendationOutput").value = recLine;
     document.getElementById("noteOutput").value = noteParts.join("\n\n");
+    autoFitAllTextareas();
     saveToLocalStorage();
   }
 
@@ -602,6 +624,8 @@ let closingLines = [formatUkComparableLine(ukClass, isOngoing)];
     el.addEventListener("input", generateNotes);
     el.addEventListener("change", generateNotes);
   });
+
+  window.addEventListener("resize", autoFitAllTextareas);
 
   populateCourseDropdown();
   restoreFromLocalStorage();
