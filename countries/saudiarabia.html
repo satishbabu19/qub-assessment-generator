@@ -544,7 +544,7 @@
       }
     } else if (scale === "5.0") {
       scoreSummary = gpaRaw ? `${gpaRaw}/5.0` : "X.XX/5.0";
-      calcNoteLine = `Assessed on the 5.0 GPA scale (${scoreSummary}).`;
+      calcNoteLine = "";
     } else {
       scoreSummary = gpaRaw ? `${gpaRaw}/4.0` : "X.XX/4.0";
       calcNoteLine = `Assessed on the 4.0 GPA scale (${scoreSummary}).`;
@@ -622,13 +622,13 @@
 
     let docLine = "";
     if (bachTranscript === "Provided" && bachCert === "Provided") {
-      docLine = "Transcript provided. Final graduation certificate is provided.";
+      docLine = "Transcript and Final degree award certificates are provided.";
     } else if (bachTranscript === "Provided") {
-      docLine = "Transcript provided. Final graduation certificate is not provided.";
+      docLine = "Transcript provided. Final degree award certificate is missing.";
     } else if (bachCert === "Provided") {
-      docLine = "Final graduation certificate provided. Transcript is not provided.";
+      docLine = "Final degree award certificate provided. Transcript is missing.";
     } else {
-      docLine = "Transcripts and graduation certificate are missing.";
+      docLine = "Transcripts and Final degree award certificates are missing.";
     }
 
     let noteParts = [];
@@ -651,11 +651,11 @@
     if (!isOngoing) {
       acadBlock =
         `Attended ${uniName}, Saudi Arabia (${startDate} to ${endDate}) which is a recognised ${uniType} university (ENIC). A 4-year Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-        `Awarded a Bachelor degree in ${degreeSubject} (${endMonthYear}). Uploaded academic record displays ${scoreSummary}. ${calcNoteLine}\n${docLine}`;
+        `Awarded a Bachelor degree in ${degreeSubject} (${endMonthYear}). Uploaded academic record displays ${scoreSummary}.${calcNoteLine ? ' ' + calcNoteLine : ''}\n${docLine}`;
     } else {
       acadBlock =
         `Attending ${uniName}, Saudi Arabia (${startDate} to ${endMonthYear}) which is a recognised ${uniType} university (ENIC). A 4-year Bachelor degree is considered comparable to a UK Bachelor degree.\n\n` +
-        `Due to complete a Bachelor degree in ${degreeSubject} (${endYear}). Academic record to date displays ${scoreSummary}. ${calcNoteLine}\n${docLine}`;
+        `Due to complete a Bachelor degree in ${degreeSubject} (${endYear}). Academic record to date displays ${scoreSummary}.${calcNoteLine ? ' ' + calcNoteLine : ''}\n${docLine}`;
     }
 
     const scaleBlock =
