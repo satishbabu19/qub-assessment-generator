@@ -666,10 +666,11 @@
 
     // Condition evaluations
     const tierDegreeReq = getTierDegreeRequirement(tierCategory);
+    const verifyQualsLabel = courseObj.track === "gift" ? "GIFT OS Verify Quals" : "OS Verify Quals India";
     let academicCondition = "";
     if (isPursuing) {
       if (transcripts === "Not Provided" && degreeCert === "Not Provided") {
-        academicCondition = `Successful Completion of ${tierDegreeReq} + OS Verify Quals India`;
+        academicCondition = `Successful Completion of ${tierDegreeReq} + ${verifyQualsLabel}`;
       } else {
         academicCondition = `Successful Completion of ${tierDegreeReq}`;
       }
@@ -678,7 +679,7 @@
         let missingDocs = (transcripts === "Not Provided" && degreeCert === "Not Provided") 
           ? "Transcripts and Degree Award Cert" 
           : (transcripts === "Not Provided" ? "Transcripts" : "Degree Award Cert");
-        academicCondition = `OS Verify Quals India (${missingDocs})`;
+        academicCondition = `${verifyQualsLabel} (${missingDocs})`;
       }
     }
 
